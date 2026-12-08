@@ -2,6 +2,8 @@
 
 Live demo: <https://jb824.github.io/moonfall_tetris/>. Source stays on `main`; `gh-pages` contains only `index.html`, `app.js`, `styles.css`, `game.wasm`, `release.json`, and `.nojekyll`.
 
+The first publication was verified on 2026-12-08: all 15 acceptance checks passed against the public HTTPS site, including 12 cleared rows and level 2. The fetched WASM digest matched the reviewed release; see [publication evidence](publication-report.json).
+
 The project has no CI workflows. The old test workflow was disabled and removed. Pushing source commits does not run project tests or publish a new demo. GitHub Pages still performs its standard managed deployment when its publishing branch changes.
 
 ## Local release preparation

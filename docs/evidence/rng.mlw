@@ -1,0 +1,467 @@
+module Pkg_8_username_6_tetris_3_rng
+  use int.Int
+  use bool.Bool
+  use moonbit_builtin_prelude.Int as Moonbit_builtin_prelude_Int
+  
+  type username_tetris_rng__weights = {
+                                     username_tetris_rng__Weights__i :
+                                       Moonbit_builtin_prelude_Int.t;
+                                     username_tetris_rng__Weights__o :
+                                       Moonbit_builtin_prelude_Int.t;
+                                     username_tetris_rng__Weights__t :
+                                       Moonbit_builtin_prelude_Int.t;
+                                     username_tetris_rng__Weights__s :
+                                       Moonbit_builtin_prelude_Int.t;
+                                     username_tetris_rng__Weights__z :
+                                       Moonbit_builtin_prelude_Int.t;
+                                     username_tetris_rng__Weights__j :
+                                       Moonbit_builtin_prelude_Int.t;
+                                     username_tetris_rng__Weights__l :
+                                       Moonbit_builtin_prelude_Int.t
+                                     }
+  
+  predicate weights_inv (w: username_tetris_rng__weights) =
+    ((((((((((((((Moonbit_builtin_prelude_Int.lt
+                     (Moonbit_builtin_prelude_Int.of_int 0)
+                     (w.username_tetris_rng__Weights__i))
+                   /\
+                   (Moonbit_builtin_prelude_Int.le
+                       (w.username_tetris_rng__Weights__i)
+                       (Moonbit_builtin_prelude_Int.of_int 65535)))
+                  /\
+                  (Moonbit_builtin_prelude_Int.lt
+                      (Moonbit_builtin_prelude_Int.of_int 0)
+                      (w.username_tetris_rng__Weights__o)))
+                 /\
+                 (Moonbit_builtin_prelude_Int.le
+                     (w.username_tetris_rng__Weights__o)
+                     (Moonbit_builtin_prelude_Int.of_int 65535)))
+                /\
+                (Moonbit_builtin_prelude_Int.lt
+                    (Moonbit_builtin_prelude_Int.of_int 0)
+                    (w.username_tetris_rng__Weights__t)))
+               /\
+               (Moonbit_builtin_prelude_Int.le
+                   (w.username_tetris_rng__Weights__t)
+                   (Moonbit_builtin_prelude_Int.of_int 65535)))
+              /\
+              (Moonbit_builtin_prelude_Int.lt
+                  (Moonbit_builtin_prelude_Int.of_int 0)
+                  (w.username_tetris_rng__Weights__s)))
+             /\
+             (Moonbit_builtin_prelude_Int.le
+                 (w.username_tetris_rng__Weights__s)
+                 (Moonbit_builtin_prelude_Int.of_int 65535)))
+            /\
+            (Moonbit_builtin_prelude_Int.lt
+                (Moonbit_builtin_prelude_Int.of_int 0)
+                (w.username_tetris_rng__Weights__z)))
+           /\
+           (Moonbit_builtin_prelude_Int.le
+               (w.username_tetris_rng__Weights__z)
+               (Moonbit_builtin_prelude_Int.of_int 65535)))
+          /\
+          (Moonbit_builtin_prelude_Int.lt
+              (Moonbit_builtin_prelude_Int.of_int 0)
+              (w.username_tetris_rng__Weights__j)))
+         /\
+         (Moonbit_builtin_prelude_Int.le
+             (w.username_tetris_rng__Weights__j)
+             (Moonbit_builtin_prelude_Int.of_int 65535)))
+        /\
+        (Moonbit_builtin_prelude_Int.lt
+            (Moonbit_builtin_prelude_Int.of_int 0)
+            (w.username_tetris_rng__Weights__l)))
+       /\
+       (Moonbit_builtin_prelude_Int.le
+           (w.username_tetris_rng__Weights__l)
+           (Moonbit_builtin_prelude_Int.of_int 65535)))
+      /\
+      (Moonbit_builtin_prelude_Int.le
+          (Moonbit_builtin_prelude_Int.add
+              (Moonbit_builtin_prelude_Int.add
+                  (Moonbit_builtin_prelude_Int.add
+                      (Moonbit_builtin_prelude_Int.add
+                          (Moonbit_builtin_prelude_Int.add
+                              (Moonbit_builtin_prelude_Int.add
+                                  (w.username_tetris_rng__Weights__i)
+                                  (w.username_tetris_rng__Weights__o))
+                              (w.username_tetris_rng__Weights__t))
+                          (w.username_tetris_rng__Weights__s))
+                      (w.username_tetris_rng__Weights__z))
+                  (w.username_tetris_rng__Weights__j))
+              (w.username_tetris_rng__Weights__l))
+          (Moonbit_builtin_prelude_Int.of_int 65535))
+  
+  function model_total (w: username_tetris_rng__weights) : Moonbit_builtin_prelude_Int.t =
+    Moonbit_builtin_prelude_Int.add
+       (Moonbit_builtin_prelude_Int.add
+           (Moonbit_builtin_prelude_Int.add
+               (Moonbit_builtin_prelude_Int.add
+                   (Moonbit_builtin_prelude_Int.add
+                       (Moonbit_builtin_prelude_Int.add
+                           (w.username_tetris_rng__Weights__i)
+                           (w.username_tetris_rng__Weights__o))
+                       (w.username_tetris_rng__Weights__t))
+                   (w.username_tetris_rng__Weights__s))
+               (w.username_tetris_rng__Weights__z))
+           (w.username_tetris_rng__Weights__j))
+       (w.username_tetris_rng__Weights__l)
+  
+  predicate selection_post (w: username_tetris_rng__weights) (ticket: 
+    Moonbit_builtin_prelude_Int.t) (piece: Moonbit_builtin_prelude_Int.t) =
+    ((((((((Moonbit_builtin_prelude_Int.eq
+               piece
+               (Moonbit_builtin_prelude_Int.of_int 0))
+             /\
+             (Moonbit_builtin_prelude_Int.le
+                 (Moonbit_builtin_prelude_Int.of_int 0)
+                 ticket))
+            /\
+            (Moonbit_builtin_prelude_Int.lt
+                ticket
+                (w.username_tetris_rng__Weights__i)))
+           \/
+           ((Moonbit_builtin_prelude_Int.eq
+                piece
+                (Moonbit_builtin_prelude_Int.of_int 1))
+              /\
+              (Moonbit_builtin_prelude_Int.le
+                  (w.username_tetris_rng__Weights__i)
+                  ticket))
+           /\
+           (Moonbit_builtin_prelude_Int.lt
+               ticket
+               (Moonbit_builtin_prelude_Int.add
+                   (w.username_tetris_rng__Weights__i)
+                   (w.username_tetris_rng__Weights__o))))
+          \/
+          ((Moonbit_builtin_prelude_Int.eq
+               piece
+               (Moonbit_builtin_prelude_Int.of_int 2))
+             /\
+             (Moonbit_builtin_prelude_Int.le
+                 (Moonbit_builtin_prelude_Int.add
+                     (w.username_tetris_rng__Weights__i)
+                     (w.username_tetris_rng__Weights__o))
+                 ticket))
+          /\
+          (Moonbit_builtin_prelude_Int.lt
+              ticket
+              (Moonbit_builtin_prelude_Int.add
+                  (Moonbit_builtin_prelude_Int.add
+                      (w.username_tetris_rng__Weights__i)
+                      (w.username_tetris_rng__Weights__o))
+                  (w.username_tetris_rng__Weights__t))))
+         \/
+         ((Moonbit_builtin_prelude_Int.eq
+              piece
+              (Moonbit_builtin_prelude_Int.of_int 3))
+            /\
+            (Moonbit_builtin_prelude_Int.le
+                (Moonbit_builtin_prelude_Int.add
+                    (Moonbit_builtin_prelude_Int.add
+                        (w.username_tetris_rng__Weights__i)
+                        (w.username_tetris_rng__Weights__o))
+                    (w.username_tetris_rng__Weights__t))
+                ticket))
+         /\
+         (Moonbit_builtin_prelude_Int.lt
+             ticket
+             (Moonbit_builtin_prelude_Int.add
+                 (Moonbit_builtin_prelude_Int.add
+                     (Moonbit_builtin_prelude_Int.add
+                         (w.username_tetris_rng__Weights__i)
+                         (w.username_tetris_rng__Weights__o))
+                     (w.username_tetris_rng__Weights__t))
+                 (w.username_tetris_rng__Weights__s))))
+        \/
+        ((Moonbit_builtin_prelude_Int.eq
+             piece
+             (Moonbit_builtin_prelude_Int.of_int 4))
+           /\
+           (Moonbit_builtin_prelude_Int.le
+               (Moonbit_builtin_prelude_Int.add
+                   (Moonbit_builtin_prelude_Int.add
+                       (Moonbit_builtin_prelude_Int.add
+                           (w.username_tetris_rng__Weights__i)
+                           (w.username_tetris_rng__Weights__o))
+                       (w.username_tetris_rng__Weights__t))
+                   (w.username_tetris_rng__Weights__s))
+               ticket))
+        /\
+        (Moonbit_builtin_prelude_Int.lt
+            ticket
+            (Moonbit_builtin_prelude_Int.add
+                (Moonbit_builtin_prelude_Int.add
+                    (Moonbit_builtin_prelude_Int.add
+                        (Moonbit_builtin_prelude_Int.add
+                            (w.username_tetris_rng__Weights__i)
+                            (w.username_tetris_rng__Weights__o))
+                        (w.username_tetris_rng__Weights__t))
+                    (w.username_tetris_rng__Weights__s))
+                (w.username_tetris_rng__Weights__z))))
+       \/
+       ((Moonbit_builtin_prelude_Int.eq
+            piece
+            (Moonbit_builtin_prelude_Int.of_int 5))
+          /\
+          (Moonbit_builtin_prelude_Int.le
+              (Moonbit_builtin_prelude_Int.add
+                  (Moonbit_builtin_prelude_Int.add
+                      (Moonbit_builtin_prelude_Int.add
+                          (Moonbit_builtin_prelude_Int.add
+                              (w.username_tetris_rng__Weights__i)
+                              (w.username_tetris_rng__Weights__o))
+                          (w.username_tetris_rng__Weights__t))
+                      (w.username_tetris_rng__Weights__s))
+                  (w.username_tetris_rng__Weights__z))
+              ticket))
+       /\
+       (Moonbit_builtin_prelude_Int.lt
+           ticket
+           (Moonbit_builtin_prelude_Int.add
+               (Moonbit_builtin_prelude_Int.add
+                   (Moonbit_builtin_prelude_Int.add
+                       (Moonbit_builtin_prelude_Int.add
+                           (Moonbit_builtin_prelude_Int.add
+                               (w.username_tetris_rng__Weights__i)
+                               (w.username_tetris_rng__Weights__o))
+                           (w.username_tetris_rng__Weights__t))
+                       (w.username_tetris_rng__Weights__s))
+                   (w.username_tetris_rng__Weights__z))
+               (w.username_tetris_rng__Weights__j))))
+      \/
+      ((Moonbit_builtin_prelude_Int.eq
+           piece
+           (Moonbit_builtin_prelude_Int.of_int 6))
+         /\
+         (Moonbit_builtin_prelude_Int.le
+             (Moonbit_builtin_prelude_Int.add
+                 (Moonbit_builtin_prelude_Int.add
+                     (Moonbit_builtin_prelude_Int.add
+                         (Moonbit_builtin_prelude_Int.add
+                             (Moonbit_builtin_prelude_Int.add
+                                 (w.username_tetris_rng__Weights__i)
+                                 (w.username_tetris_rng__Weights__o))
+                             (w.username_tetris_rng__Weights__t))
+                         (w.username_tetris_rng__Weights__s))
+                     (w.username_tetris_rng__Weights__z))
+                 (w.username_tetris_rng__Weights__j))
+             ticket))
+      /\
+      (Moonbit_builtin_prelude_Int.lt ticket (model_total w))
+  
+  let lemma selection_unique (w : username_tetris_rng__weights) (ticket : 
+    Moonbit_builtin_prelude_Int.t) (a : Moonbit_builtin_prelude_Int.t) (b : 
+    Moonbit_builtin_prelude_Int.t) : ()
+    requires { weights_inv w }
+    requires { selection_post w ticket a }
+    requires { selection_post w ticket b }
+    ensures { Moonbit_builtin_prelude_Int.eq a b }
+  = ()
+  
+  let default_weights (_ : ()) : username_tetris_rng__weights
+    returns { w -> (weights_inv w)
+                     /\
+                     (Moonbit_builtin_prelude_Int.eq
+                         (model_total w)
+                         (Moonbit_builtin_prelude_Int.of_int 8)) }
+  = { username_tetris_rng__Weights__i =
+        (Moonbit_builtin_prelude_Int.of_int 1) ;
+      username_tetris_rng__Weights__o =
+        (Moonbit_builtin_prelude_Int.of_int 1) ;
+      username_tetris_rng__Weights__t =
+        (Moonbit_builtin_prelude_Int.of_int 2) ;
+      username_tetris_rng__Weights__s =
+        (Moonbit_builtin_prelude_Int.of_int 1) ;
+      username_tetris_rng__Weights__z =
+        (Moonbit_builtin_prelude_Int.of_int 1) ;
+      username_tetris_rng__Weights__j =
+        (Moonbit_builtin_prelude_Int.of_int 1) ;
+      username_tetris_rng__Weights__l =
+        (Moonbit_builtin_prelude_Int.of_int 1) }
+  
+  let valid_weights (w : username_tetris_rng__weights) : bool
+    ensures { (result = (weights_inv w)) }
+  = if (Moonbit_builtin_prelude_Int.gt
+          (w.username_tetris_rng__Weights__i)
+          (Moonbit_builtin_prelude_Int.of_int 0)) then
+      (if (Moonbit_builtin_prelude_Int.le
+             (w.username_tetris_rng__Weights__i)
+             (Moonbit_builtin_prelude_Int.of_int 65535)) then
+         (if (Moonbit_builtin_prelude_Int.gt
+                (w.username_tetris_rng__Weights__o)
+                (Moonbit_builtin_prelude_Int.of_int 0)) then
+            (if (Moonbit_builtin_prelude_Int.le
+                   (w.username_tetris_rng__Weights__o)
+                   (Moonbit_builtin_prelude_Int.of_int 65535)) then
+               (if (Moonbit_builtin_prelude_Int.gt
+                      (w.username_tetris_rng__Weights__t)
+                      (Moonbit_builtin_prelude_Int.of_int 0)) then
+                  (if (Moonbit_builtin_prelude_Int.le
+                         (w.username_tetris_rng__Weights__t)
+                         (Moonbit_builtin_prelude_Int.of_int 65535)) then
+                     (if (Moonbit_builtin_prelude_Int.gt
+                            (w.username_tetris_rng__Weights__s)
+                            (Moonbit_builtin_prelude_Int.of_int 0)) then
+                        (if (Moonbit_builtin_prelude_Int.le
+                               (w.username_tetris_rng__Weights__s)
+                               (Moonbit_builtin_prelude_Int.of_int 65535)) then
+                           (if (Moonbit_builtin_prelude_Int.gt
+                                  (w.username_tetris_rng__Weights__z)
+                                  (Moonbit_builtin_prelude_Int.of_int 0)) then
+                              (if (Moonbit_builtin_prelude_Int.le
+                                     (w.username_tetris_rng__Weights__z)
+                                     (Moonbit_builtin_prelude_Int.of_int
+                                        65535)) then
+                                 (if (Moonbit_builtin_prelude_Int.gt
+                                        (w.username_tetris_rng__Weights__j)
+                                        (Moonbit_builtin_prelude_Int.of_int 0)) then
+                                    (if (Moonbit_builtin_prelude_Int.le
+                                           (w.username_tetris_rng__Weights__j)
+                                           (Moonbit_builtin_prelude_Int.of_int
+                                              65535)) then
+                                       (if (Moonbit_builtin_prelude_Int.gt
+                                              (w.username_tetris_rng__Weights__l)
+                                              (Moonbit_builtin_prelude_Int.of_int
+                                                 0)) then
+                                          (if (Moonbit_builtin_prelude_Int.le
+                                                 (w.username_tetris_rng__Weights__l)
+                                                 (Moonbit_builtin_prelude_Int.of_int
+                                                    65535)) then
+                                             (Moonbit_builtin_prelude_Int.le
+                                                (Moonbit_builtin_prelude_Int.add
+                                                   (Moonbit_builtin_prelude_Int.add
+                                                      (Moonbit_builtin_prelude_Int.add
+                                                         (Moonbit_builtin_prelude_Int.add
+                                                            (Moonbit_builtin_prelude_Int.add
+                                                               (Moonbit_builtin_prelude_Int.add
+                                                                  (w.username_tetris_rng__Weights__i)
+                                                                  (w.username_tetris_rng__Weights__o))
+                                                               (w.username_tetris_rng__Weights__t))
+                                                            (w.username_tetris_rng__Weights__s))
+                                                         (w.username_tetris_rng__Weights__z))
+                                                      (w.username_tetris_rng__Weights__j))
+                                                   (w.username_tetris_rng__Weights__l))
+                                                (Moonbit_builtin_prelude_Int.of_int
+                                                   65535))
+                                           else false)
+                                        else false)
+                                     else false)
+                                  else false)
+                               else false)
+                            else false)
+                         else false)
+                      else false)
+                   else false)
+                else false)
+             else false)
+          else false)
+       else false)
+    else false
+  
+  let total (w : username_tetris_rng__weights) : Moonbit_builtin_prelude_Int.t
+    requires { weights_inv w }
+    ensures { (Moonbit_builtin_prelude_Int.eq result (model_total w))
+                /\
+                (Moonbit_builtin_prelude_Int.le
+                    (Moonbit_builtin_prelude_Int.of_int 1)
+                    result)
+                /\
+                (Moonbit_builtin_prelude_Int.le
+                    result
+                    (Moonbit_builtin_prelude_Int.of_int 65535)) }
+  = Moonbit_builtin_prelude_Int.add
+      (Moonbit_builtin_prelude_Int.add
+         (Moonbit_builtin_prelude_Int.add
+            (Moonbit_builtin_prelude_Int.add
+               (Moonbit_builtin_prelude_Int.add
+                  (Moonbit_builtin_prelude_Int.add
+                     (w.username_tetris_rng__Weights__i)
+                     (w.username_tetris_rng__Weights__o))
+                  (w.username_tetris_rng__Weights__t))
+               (w.username_tetris_rng__Weights__s))
+            (w.username_tetris_rng__Weights__z))
+         (w.username_tetris_rng__Weights__j))
+      (w.username_tetris_rng__Weights__l)
+  
+  let select_weighted (w : username_tetris_rng__weights) (ticket : Moonbit_builtin_prelude_Int.t) : 
+    Moonbit_builtin_prelude_Int.t
+    requires { weights_inv w }
+    requires { (Moonbit_builtin_prelude_Int.le
+                   (Moonbit_builtin_prelude_Int.of_int 0)
+                   ticket)
+                 /\
+                 (Moonbit_builtin_prelude_Int.lt ticket (model_total w))
+    }
+    ensures { selection_post w ticket result }
+    
+    ensures { (Moonbit_builtin_prelude_Int.le
+                  (Moonbit_builtin_prelude_Int.of_int 0)
+                  result)
+                /\
+                (Moonbit_builtin_prelude_Int.le
+                    result
+                    (Moonbit_builtin_prelude_Int.of_int 6)) }
+  = if (Moonbit_builtin_prelude_Int.lt
+          ticket
+          (w.username_tetris_rng__Weights__i)) then
+      (Moonbit_builtin_prelude_Int.of_int 0)
+    else
+      (if (Moonbit_builtin_prelude_Int.lt
+             ticket
+             (Moonbit_builtin_prelude_Int.add
+                (w.username_tetris_rng__Weights__i)
+                (w.username_tetris_rng__Weights__o))) then
+         (Moonbit_builtin_prelude_Int.of_int 1)
+       else
+         (if (Moonbit_builtin_prelude_Int.lt
+                ticket
+                (Moonbit_builtin_prelude_Int.add
+                   (Moonbit_builtin_prelude_Int.add
+                      (w.username_tetris_rng__Weights__i)
+                      (w.username_tetris_rng__Weights__o))
+                   (w.username_tetris_rng__Weights__t))) then
+            (Moonbit_builtin_prelude_Int.of_int 2)
+          else
+            (if (Moonbit_builtin_prelude_Int.lt
+                   ticket
+                   (Moonbit_builtin_prelude_Int.add
+                      (Moonbit_builtin_prelude_Int.add
+                         (Moonbit_builtin_prelude_Int.add
+                            (w.username_tetris_rng__Weights__i)
+                            (w.username_tetris_rng__Weights__o))
+                         (w.username_tetris_rng__Weights__t))
+                      (w.username_tetris_rng__Weights__s))) then
+               (Moonbit_builtin_prelude_Int.of_int 3)
+             else
+               (if (Moonbit_builtin_prelude_Int.lt
+                      ticket
+                      (Moonbit_builtin_prelude_Int.add
+                         (Moonbit_builtin_prelude_Int.add
+                            (Moonbit_builtin_prelude_Int.add
+                               (Moonbit_builtin_prelude_Int.add
+                                  (w.username_tetris_rng__Weights__i)
+                                  (w.username_tetris_rng__Weights__o))
+                               (w.username_tetris_rng__Weights__t))
+                            (w.username_tetris_rng__Weights__s))
+                         (w.username_tetris_rng__Weights__z))) then
+                  (Moonbit_builtin_prelude_Int.of_int 4)
+                else
+                  (if (Moonbit_builtin_prelude_Int.lt
+                         ticket
+                         (Moonbit_builtin_prelude_Int.add
+                            (Moonbit_builtin_prelude_Int.add
+                               (Moonbit_builtin_prelude_Int.add
+                                  (Moonbit_builtin_prelude_Int.add
+                                     (Moonbit_builtin_prelude_Int.add
+                                        (w.username_tetris_rng__Weights__i)
+                                        (w.username_tetris_rng__Weights__o))
+                                     (w.username_tetris_rng__Weights__t))
+                                  (w.username_tetris_rng__Weights__s))
+                               (w.username_tetris_rng__Weights__z))
+                            (w.username_tetris_rng__Weights__j))) then
+                     (Moonbit_builtin_prelude_Int.of_int 5)
+                   else (Moonbit_builtin_prelude_Int.of_int 6))))))
+end

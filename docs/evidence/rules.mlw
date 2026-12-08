@@ -1,0 +1,1780 @@
+module Pkg_8_username_6_tetris_5_rules
+  use int.Int
+  use bool.Bool
+  use moonbit_builtin_prelude.Int as Moonbit_builtin_prelude_Int
+  
+  type username_tetris_rules__row = {
+                                   username_tetris_rules__Row__a :
+                                     Moonbit_builtin_prelude_Int.t;
+                                   username_tetris_rules__Row__b :
+                                     Moonbit_builtin_prelude_Int.t;
+                                   username_tetris_rules__Row__c :
+                                     Moonbit_builtin_prelude_Int.t;
+                                   username_tetris_rules__Row__d :
+                                     Moonbit_builtin_prelude_Int.t;
+                                   username_tetris_rules__Row__e :
+                                     Moonbit_builtin_prelude_Int.t;
+                                   username_tetris_rules__Row__f :
+                                     Moonbit_builtin_prelude_Int.t;
+                                   username_tetris_rules__Row__g :
+                                     Moonbit_builtin_prelude_Int.t;
+                                   username_tetris_rules__Row__h :
+                                     Moonbit_builtin_prelude_Int.t;
+                                   username_tetris_rules__Row__i :
+                                     Moonbit_builtin_prelude_Int.t;
+                                   username_tetris_rules__Row__j :
+                                     Moonbit_builtin_prelude_Int.t
+                                   }
+  
+  type username_tetris_rules__board = 
+      | Username_tetris_rules__Board__End
+      | Username_tetris_rules__Board__Rows username_tetris_rules__row username_tetris_rules__board
+  
+  type username_tetris_rules__compact = {
+                                       username_tetris_rules__Compact__board :
+                                         username_tetris_rules__board;
+                                       username_tetris_rules__Compact__cleared :
+                                         Moonbit_builtin_prelude_Int.t
+                                       }
+  
+  type username_tetris_rules__cell = {
+                                    username_tetris_rules__Cell__x :
+                                      Moonbit_builtin_prelude_Int.t;
+                                    username_tetris_rules__Cell__y :
+                                      Moonbit_builtin_prelude_Int.t
+                                    }
+  
+  type username_tetris_rules__settlement = {
+                                          username_tetris_rules__Settlement__board :
+                                            username_tetris_rules__board;
+                                          username_tetris_rules__Settlement__score :
+                                            Moonbit_builtin_prelude_Int.t;
+                                          username_tetris_rules__Settlement__lines :
+                                            Moonbit_builtin_prelude_Int.t;
+                                          username_tetris_rules__Settlement__cleared :
+                                            Moonbit_builtin_prelude_Int.t
+                                          }
+  
+  let function choose_int (condition : bool) (a : Moonbit_builtin_prelude_Int.t) (b : 
+    Moonbit_builtin_prelude_Int.t) : Moonbit_builtin_prelude_Int.t
+  = if condition then a
+    else b
+  
+  let function choose_board (condition : bool) (a : username_tetris_rules__board) (b : username_tetris_rules__board) : 
+    username_tetris_rules__board
+  = if condition then a
+    else b
+  
+  predicate row_inv (r: username_tetris_rules__row) =
+    (((((((((((((((((((Moonbit_builtin_prelude_Int.le
+                          (Moonbit_builtin_prelude_Int.of_int 0)
+                          (r.username_tetris_rules__Row__a))
+                        /\
+                        (Moonbit_builtin_prelude_Int.le
+                            (r.username_tetris_rules__Row__a)
+                            (Moonbit_builtin_prelude_Int.of_int 7)))
+                       /\
+                       (Moonbit_builtin_prelude_Int.le
+                           (Moonbit_builtin_prelude_Int.of_int 0)
+                           (r.username_tetris_rules__Row__b)))
+                      /\
+                      (Moonbit_builtin_prelude_Int.le
+                          (r.username_tetris_rules__Row__b)
+                          (Moonbit_builtin_prelude_Int.of_int 7)))
+                     /\
+                     (Moonbit_builtin_prelude_Int.le
+                         (Moonbit_builtin_prelude_Int.of_int 0)
+                         (r.username_tetris_rules__Row__c)))
+                    /\
+                    (Moonbit_builtin_prelude_Int.le
+                        (r.username_tetris_rules__Row__c)
+                        (Moonbit_builtin_prelude_Int.of_int 7)))
+                   /\
+                   (Moonbit_builtin_prelude_Int.le
+                       (Moonbit_builtin_prelude_Int.of_int 0)
+                       (r.username_tetris_rules__Row__d)))
+                  /\
+                  (Moonbit_builtin_prelude_Int.le
+                      (r.username_tetris_rules__Row__d)
+                      (Moonbit_builtin_prelude_Int.of_int 7)))
+                 /\
+                 (Moonbit_builtin_prelude_Int.le
+                     (Moonbit_builtin_prelude_Int.of_int 0)
+                     (r.username_tetris_rules__Row__e)))
+                /\
+                (Moonbit_builtin_prelude_Int.le
+                    (r.username_tetris_rules__Row__e)
+                    (Moonbit_builtin_prelude_Int.of_int 7)))
+               /\
+               (Moonbit_builtin_prelude_Int.le
+                   (Moonbit_builtin_prelude_Int.of_int 0)
+                   (r.username_tetris_rules__Row__f)))
+              /\
+              (Moonbit_builtin_prelude_Int.le
+                  (r.username_tetris_rules__Row__f)
+                  (Moonbit_builtin_prelude_Int.of_int 7)))
+             /\
+             (Moonbit_builtin_prelude_Int.le
+                 (Moonbit_builtin_prelude_Int.of_int 0)
+                 (r.username_tetris_rules__Row__g)))
+            /\
+            (Moonbit_builtin_prelude_Int.le
+                (r.username_tetris_rules__Row__g)
+                (Moonbit_builtin_prelude_Int.of_int 7)))
+           /\
+           (Moonbit_builtin_prelude_Int.le
+               (Moonbit_builtin_prelude_Int.of_int 0)
+               (r.username_tetris_rules__Row__h)))
+          /\
+          (Moonbit_builtin_prelude_Int.le
+              (r.username_tetris_rules__Row__h)
+              (Moonbit_builtin_prelude_Int.of_int 7)))
+         /\
+         (Moonbit_builtin_prelude_Int.le
+             (Moonbit_builtin_prelude_Int.of_int 0)
+             (r.username_tetris_rules__Row__i)))
+        /\
+        (Moonbit_builtin_prelude_Int.le
+            (r.username_tetris_rules__Row__i)
+            (Moonbit_builtin_prelude_Int.of_int 7)))
+       /\
+       (Moonbit_builtin_prelude_Int.le
+           (Moonbit_builtin_prelude_Int.of_int 0)
+           (r.username_tetris_rules__Row__j)))
+      /\
+      (Moonbit_builtin_prelude_Int.le
+          (r.username_tetris_rules__Row__j)
+          (Moonbit_builtin_prelude_Int.of_int 7))
+  
+  predicate row_full (r: username_tetris_rules__row) =
+    (((((((((Moonbit_builtin_prelude_Int.gt
+                (r.username_tetris_rules__Row__a)
+                (Moonbit_builtin_prelude_Int.of_int 0))
+              /\
+              (Moonbit_builtin_prelude_Int.gt
+                  (r.username_tetris_rules__Row__b)
+                  (Moonbit_builtin_prelude_Int.of_int 0)))
+             /\
+             (Moonbit_builtin_prelude_Int.gt
+                 (r.username_tetris_rules__Row__c)
+                 (Moonbit_builtin_prelude_Int.of_int 0)))
+            /\
+            (Moonbit_builtin_prelude_Int.gt
+                (r.username_tetris_rules__Row__d)
+                (Moonbit_builtin_prelude_Int.of_int 0)))
+           /\
+           (Moonbit_builtin_prelude_Int.gt
+               (r.username_tetris_rules__Row__e)
+               (Moonbit_builtin_prelude_Int.of_int 0)))
+          /\
+          (Moonbit_builtin_prelude_Int.gt
+              (r.username_tetris_rules__Row__f)
+              (Moonbit_builtin_prelude_Int.of_int 0)))
+         /\
+         (Moonbit_builtin_prelude_Int.gt
+             (r.username_tetris_rules__Row__g)
+             (Moonbit_builtin_prelude_Int.of_int 0)))
+        /\
+        (Moonbit_builtin_prelude_Int.gt
+            (r.username_tetris_rules__Row__h)
+            (Moonbit_builtin_prelude_Int.of_int 0)))
+       /\
+       (Moonbit_builtin_prelude_Int.gt
+           (r.username_tetris_rules__Row__i)
+           (Moonbit_builtin_prelude_Int.of_int 0)))
+      /\
+      (Moonbit_builtin_prelude_Int.gt
+          (r.username_tetris_rules__Row__j)
+          (Moonbit_builtin_prelude_Int.of_int 0))
+  
+  function height (b: username_tetris_rules__board) : Moonbit_builtin_prelude_Int.t =
+    match b with
+    | Username_tetris_rules__Board__End  ->
+        Moonbit_builtin_prelude_Int.of_int 0
+    | Username_tetris_rules__Board__Rows _ tail ->
+        Moonbit_builtin_prelude_Int.add
+           (Moonbit_builtin_prelude_Int.of_int 1)
+           (height tail)
+    end
+  
+  predicate board_inv (b: username_tetris_rules__board) =
+    match b with
+    | Username_tetris_rules__Board__End  -> true
+    | Username_tetris_rules__Board__Rows r tail ->
+        ((row_inv r) /\ (board_inv tail))
+          /\
+          (Moonbit_builtin_prelude_Int.lt
+              (height tail)
+              (Moonbit_builtin_prelude_Int.of_int 24))
+    end
+  
+  function full_count (b: username_tetris_rules__board) : Moonbit_builtin_prelude_Int.t =
+    match b with
+    | Username_tetris_rules__Board__End  ->
+        Moonbit_builtin_prelude_Int.of_int 0
+    | Username_tetris_rules__Board__Rows r tail ->
+        Moonbit_builtin_prelude_Int.add
+           (choose_int
+              (row_full r)
+              (Moonbit_builtin_prelude_Int.of_int 1)
+              (Moonbit_builtin_prelude_Int.of_int 0))
+           (full_count tail)
+    end
+  
+  function survivors (b: username_tetris_rules__board) : username_tetris_rules__board =
+    match b with
+    | Username_tetris_rules__Board__End  -> Username_tetris_rules__Board__End 
+    | Username_tetris_rules__Board__Rows r tail ->
+        choose_board
+          (row_full r)
+          (survivors tail)
+          (Username_tetris_rules__Board__Rows r (survivors tail))
+    end
+  
+  predicate distinct (p: username_tetris_rules__cell) (q: username_tetris_rules__cell) =
+    (Moonbit_builtin_prelude_Int.ne
+        (p.username_tetris_rules__Cell__x)
+        (q.username_tetris_rules__Cell__x))
+      \/
+      (Moonbit_builtin_prelude_Int.ne
+          (p.username_tetris_rules__Cell__y)
+          (q.username_tetris_rules__Cell__y))
+  
+  predicate row_eq (a: username_tetris_rules__row) (b: username_tetris_rules__row) =
+    (((((((((Moonbit_builtin_prelude_Int.eq
+                (a.username_tetris_rules__Row__a)
+                (b.username_tetris_rules__Row__a))
+              /\
+              (Moonbit_builtin_prelude_Int.eq
+                  (a.username_tetris_rules__Row__b)
+                  (b.username_tetris_rules__Row__b)))
+             /\
+             (Moonbit_builtin_prelude_Int.eq
+                 (a.username_tetris_rules__Row__c)
+                 (b.username_tetris_rules__Row__c)))
+            /\
+            (Moonbit_builtin_prelude_Int.eq
+                (a.username_tetris_rules__Row__d)
+                (b.username_tetris_rules__Row__d)))
+           /\
+           (Moonbit_builtin_prelude_Int.eq
+               (a.username_tetris_rules__Row__e)
+               (b.username_tetris_rules__Row__e)))
+          /\
+          (Moonbit_builtin_prelude_Int.eq
+              (a.username_tetris_rules__Row__f)
+              (b.username_tetris_rules__Row__f)))
+         /\
+         (Moonbit_builtin_prelude_Int.eq
+             (a.username_tetris_rules__Row__g)
+             (b.username_tetris_rules__Row__g)))
+        /\
+        (Moonbit_builtin_prelude_Int.eq
+            (a.username_tetris_rules__Row__h)
+            (b.username_tetris_rules__Row__h)))
+       /\
+       (Moonbit_builtin_prelude_Int.eq
+           (a.username_tetris_rules__Row__i)
+           (b.username_tetris_rules__Row__i)))
+      /\
+      (Moonbit_builtin_prelude_Int.eq
+          (a.username_tetris_rules__Row__j)
+          (b.username_tetris_rules__Row__j))
+  
+  predicate board_eq (a: username_tetris_rules__board) (b: username_tetris_rules__board) =
+    match a with
+    | Username_tetris_rules__Board__End  ->
+        match b with
+        | Username_tetris_rules__Board__End  -> true
+        | Username_tetris_rules__Board__Rows _row _tail -> false
+        end
+    | Username_tetris_rules__Board__Rows r tail ->
+        match b with
+        | Username_tetris_rules__Board__End  -> false
+        | Username_tetris_rules__Board__Rows s rest ->
+            (row_eq r s) /\ (board_eq tail rest)
+        end
+    end
+  
+  function bit (n: Moonbit_builtin_prelude_Int.t) : Moonbit_builtin_prelude_Int.t =
+    choose_int
+      (Moonbit_builtin_prelude_Int.gt
+          n
+          (Moonbit_builtin_prelude_Int.of_int 0))
+      (Moonbit_builtin_prelude_Int.of_int 1)
+      (Moonbit_builtin_prelude_Int.of_int 0)
+  
+  function row_count (r: username_tetris_rules__row) : Moonbit_builtin_prelude_Int.t =
+    Moonbit_builtin_prelude_Int.add
+       (Moonbit_builtin_prelude_Int.add
+           (Moonbit_builtin_prelude_Int.add
+               (Moonbit_builtin_prelude_Int.add
+                   (Moonbit_builtin_prelude_Int.add
+                       (Moonbit_builtin_prelude_Int.add
+                           (Moonbit_builtin_prelude_Int.add
+                               (Moonbit_builtin_prelude_Int.add
+                                   (Moonbit_builtin_prelude_Int.add
+                                       (bit (r.username_tetris_rules__Row__a))
+                                       (bit (r.username_tetris_rules__Row__b)))
+                                   (bit (r.username_tetris_rules__Row__c)))
+                               (bit (r.username_tetris_rules__Row__d)))
+                           (bit (r.username_tetris_rules__Row__e)))
+                       (bit (r.username_tetris_rules__Row__f)))
+                   (bit (r.username_tetris_rules__Row__g)))
+               (bit (r.username_tetris_rules__Row__h)))
+           (bit (r.username_tetris_rules__Row__i)))
+       (bit (r.username_tetris_rules__Row__j))
+  
+  function occupied (b: username_tetris_rules__board) : Moonbit_builtin_prelude_Int.t =
+    match b with
+    | Username_tetris_rules__Board__End  ->
+        Moonbit_builtin_prelude_Int.of_int 0
+    | Username_tetris_rules__Board__Rows r tail ->
+        Moonbit_builtin_prelude_Int.add (row_count r) (occupied tail)
+    end
+  
+  function row_cell (r: username_tetris_rules__row) (x: Moonbit_builtin_prelude_Int.t) : 
+    Moonbit_builtin_prelude_Int.t =
+    choose_int
+      (Moonbit_builtin_prelude_Int.eq
+          x
+          (Moonbit_builtin_prelude_Int.of_int 0))
+      (r.username_tetris_rules__Row__a)
+      (choose_int
+         (Moonbit_builtin_prelude_Int.eq
+             x
+             (Moonbit_builtin_prelude_Int.of_int 1))
+         (r.username_tetris_rules__Row__b)
+         (choose_int
+            (Moonbit_builtin_prelude_Int.eq
+                x
+                (Moonbit_builtin_prelude_Int.of_int 2))
+            (r.username_tetris_rules__Row__c)
+            (choose_int
+               (Moonbit_builtin_prelude_Int.eq
+                   x
+                   (Moonbit_builtin_prelude_Int.of_int 3))
+               (r.username_tetris_rules__Row__d)
+               (choose_int
+                  (Moonbit_builtin_prelude_Int.eq
+                      x
+                      (Moonbit_builtin_prelude_Int.of_int 4))
+                  (r.username_tetris_rules__Row__e)
+                  (choose_int
+                     (Moonbit_builtin_prelude_Int.eq
+                         x
+                         (Moonbit_builtin_prelude_Int.of_int 5))
+                     (r.username_tetris_rules__Row__f)
+                     (choose_int
+                        (Moonbit_builtin_prelude_Int.eq
+                            x
+                            (Moonbit_builtin_prelude_Int.of_int 6))
+                        (r.username_tetris_rules__Row__g)
+                        (choose_int
+                           (Moonbit_builtin_prelude_Int.eq
+                               x
+                               (Moonbit_builtin_prelude_Int.of_int 7))
+                           (r.username_tetris_rules__Row__h)
+                           (choose_int
+                              (Moonbit_builtin_prelude_Int.eq
+                                  x
+                                  (Moonbit_builtin_prelude_Int.of_int 8))
+                              (r.username_tetris_rules__Row__i)
+                              (r.username_tetris_rules__Row__j)))))))))
+  
+  function board_cell (b: username_tetris_rules__board) (x: Moonbit_builtin_prelude_Int.t) (y: 
+    Moonbit_builtin_prelude_Int.t) : Moonbit_builtin_prelude_Int.t =
+    match b with
+    | Username_tetris_rules__Board__End  ->
+        (Moonbit_builtin_prelude_Int.of_int 1).Moonbit_builtin_prelude_Int.neg
+    | Username_tetris_rules__Board__Rows r tail ->
+        choose_int
+          (Moonbit_builtin_prelude_Int.eq
+              y
+              (Moonbit_builtin_prelude_Int.of_int 0))
+          (row_cell r x)
+          (board_cell
+             tail
+             x
+             (Moonbit_builtin_prelude_Int.sub
+                 y
+                 (Moonbit_builtin_prelude_Int.of_int 1)))
+    end
+  
+  predicate point_ok (b: username_tetris_rules__board) (p: username_tetris_rules__cell) =
+    ((((Moonbit_builtin_prelude_Int.le
+           (Moonbit_builtin_prelude_Int.of_int 0)
+           (p.username_tetris_rules__Cell__x))
+         /\
+         (Moonbit_builtin_prelude_Int.lt
+             (p.username_tetris_rules__Cell__x)
+             (Moonbit_builtin_prelude_Int.of_int 10)))
+        /\
+        (Moonbit_builtin_prelude_Int.le
+            (Moonbit_builtin_prelude_Int.of_int 0)
+            (p.username_tetris_rules__Cell__y)))
+       /\
+       (Moonbit_builtin_prelude_Int.lt
+           (p.username_tetris_rules__Cell__y)
+           (height b)))
+      /\
+      (Moonbit_builtin_prelude_Int.eq
+          (board_cell
+             b
+             (p.username_tetris_rules__Cell__x)
+             (p.username_tetris_rules__Cell__y))
+          (Moonbit_builtin_prelude_Int.of_int 0))
+  
+  predicate settle_pre (b: username_tetris_rules__board) (p: username_tetris_rules__cell) (q: username_tetris_rules__cell) (r: username_tetris_rules__cell) (s: username_tetris_rules__cell) (score: 
+    Moonbit_builtin_prelude_Int.t) (lines: Moonbit_builtin_prelude_Int.t) (color: 
+    Moonbit_builtin_prelude_Int.t) =
+    ((((((((((((((((((board_inv b)
+                       /\
+                       (Moonbit_builtin_prelude_Int.eq
+                           (height b)
+                           (Moonbit_builtin_prelude_Int.of_int 24)))
+                      /\
+                      (Moonbit_builtin_prelude_Int.eq
+                          (full_count b)
+                          (Moonbit_builtin_prelude_Int.of_int 0)))
+                     /\
+                     (point_ok b p))
+                    /\
+                    (point_ok b q))
+                   /\
+                   (point_ok b r))
+                  /\
+                  (point_ok b s))
+                 /\
+                 (distinct p q))
+                /\
+                (distinct p r))
+               /\
+               (distinct p s))
+              /\
+              (distinct q r))
+             /\
+             (distinct q s))
+            /\
+            (distinct r s))
+           /\
+           (Moonbit_builtin_prelude_Int.le
+               (Moonbit_builtin_prelude_Int.of_int 0)
+               score))
+          /\
+          (Moonbit_builtin_prelude_Int.le
+              score
+              (Moonbit_builtin_prelude_Int.of_int 2000000000)))
+         /\
+         (Moonbit_builtin_prelude_Int.le
+             (Moonbit_builtin_prelude_Int.of_int 0)
+             lines))
+        /\
+        (Moonbit_builtin_prelude_Int.le
+            lines
+            (Moonbit_builtin_prelude_Int.of_int 1000000000)))
+       /\
+       (Moonbit_builtin_prelude_Int.le
+           (Moonbit_builtin_prelude_Int.of_int 1)
+           color))
+      /\
+      (Moonbit_builtin_prelude_Int.le
+          color
+          (Moonbit_builtin_prelude_Int.of_int 7))
+  
+  function pick_cell (r: username_tetris_rules__row) (q: Moonbit_builtin_prelude_Int.t) (x: 
+    Moonbit_builtin_prelude_Int.t) (color: Moonbit_builtin_prelude_Int.t) : 
+    Moonbit_builtin_prelude_Int.t =
+    choose_int (Moonbit_builtin_prelude_Int.eq q x) color (row_cell r q)
+  
+  function pick_board (b: username_tetris_rules__board) (qx: Moonbit_builtin_prelude_Int.t) (qy: 
+    Moonbit_builtin_prelude_Int.t) (x: Moonbit_builtin_prelude_Int.t) (y: 
+    Moonbit_builtin_prelude_Int.t) (color: Moonbit_builtin_prelude_Int.t) : 
+    Moonbit_builtin_prelude_Int.t =
+    choose_int
+      (Moonbit_builtin_prelude_Int.eq qx x)
+      (choose_int
+         (Moonbit_builtin_prelude_Int.eq qy y)
+         color
+         (board_cell b qx qy))
+      (board_cell b qx qy)
+  
+  function base_model (k: Moonbit_builtin_prelude_Int.t) : Moonbit_builtin_prelude_Int.t =
+    choose_int
+      (Moonbit_builtin_prelude_Int.eq
+          k
+          (Moonbit_builtin_prelude_Int.of_int 0))
+      (Moonbit_builtin_prelude_Int.of_int 0)
+      (choose_int
+         (Moonbit_builtin_prelude_Int.eq
+             k
+             (Moonbit_builtin_prelude_Int.of_int 1))
+         (Moonbit_builtin_prelude_Int.of_int 100)
+         (choose_int
+            (Moonbit_builtin_prelude_Int.eq
+                k
+                (Moonbit_builtin_prelude_Int.of_int 2))
+            (Moonbit_builtin_prelude_Int.of_int 300)
+            (choose_int
+               (Moonbit_builtin_prelude_Int.eq
+                   k
+                   (Moonbit_builtin_prelude_Int.of_int 3))
+               (Moonbit_builtin_prelude_Int.of_int 500)
+               (Moonbit_builtin_prelude_Int.of_int 800))))
+  
+  function level_model (n: Moonbit_builtin_prelude_Int.t) : Moonbit_builtin_prelude_Int.t =
+    choose_int
+      (Moonbit_builtin_prelude_Int.ge
+          n
+          (Moonbit_builtin_prelude_Int.of_int 190))
+      (Moonbit_builtin_prelude_Int.of_int 20)
+      (Moonbit_builtin_prelude_Int.add
+          (Moonbit_builtin_prelude_Int.of_int 1)
+          (Moonbit_builtin_prelude_Int.div
+              n
+              (Moonbit_builtin_prelude_Int.of_int 10)))
+  
+  predicate empty_prefix (b: username_tetris_rules__board) (n: Moonbit_builtin_prelude_Int.t) =
+    forall x : Moonbit_builtin_prelude_Int.t.
+      forall y : Moonbit_builtin_prelude_Int.t.
+        ((((Moonbit_builtin_prelude_Int.le
+               (Moonbit_builtin_prelude_Int.of_int 0)
+               x)
+             /\
+             (Moonbit_builtin_prelude_Int.lt
+                 x
+                 (Moonbit_builtin_prelude_Int.of_int 10)))
+            /\
+            (Moonbit_builtin_prelude_Int.le
+                (Moonbit_builtin_prelude_Int.of_int 0)
+                y))
+           /\
+           (Moonbit_builtin_prelude_Int.lt y n))
+          ->
+          (Moonbit_builtin_prelude_Int.eq
+              (board_cell b x y)
+              (Moonbit_builtin_prelude_Int.of_int 0))
+  
+  predicate shifted_survivors (before: username_tetris_rules__board) (after: username_tetris_rules__board) (n: 
+    Moonbit_builtin_prelude_Int.t) =
+    forall x : Moonbit_builtin_prelude_Int.t.
+      forall y : Moonbit_builtin_prelude_Int.t.
+        ((((Moonbit_builtin_prelude_Int.le
+               (Moonbit_builtin_prelude_Int.of_int 0)
+               x)
+             /\
+             (Moonbit_builtin_prelude_Int.lt
+                 x
+                 (Moonbit_builtin_prelude_Int.of_int 10)))
+            /\
+            (Moonbit_builtin_prelude_Int.le
+                (Moonbit_builtin_prelude_Int.of_int 0)
+                y))
+           /\
+           (Moonbit_builtin_prelude_Int.lt y (height before)))
+          ->
+          (Moonbit_builtin_prelude_Int.eq
+              (board_cell after x (Moonbit_builtin_prelude_Int.add y n))
+              (board_cell before x y))
+  
+  predicate at_point (x: Moonbit_builtin_prelude_Int.t) (y: Moonbit_builtin_prelude_Int.t) (p: username_tetris_rules__cell) =
+    (Moonbit_builtin_prelude_Int.eq x (p.username_tetris_rules__Cell__x))
+      /\
+      (Moonbit_builtin_prelude_Int.eq y (p.username_tetris_rules__Cell__y))
+  
+  function value_after_points (b: username_tetris_rules__board) (x: Moonbit_builtin_prelude_Int.t) (y: 
+    Moonbit_builtin_prelude_Int.t) (p: username_tetris_rules__cell) (q: username_tetris_rules__cell) (r: username_tetris_rules__cell) (s: username_tetris_rules__cell) (color: 
+    Moonbit_builtin_prelude_Int.t) : Moonbit_builtin_prelude_Int.t =
+    choose_int
+      (at_point x y p)
+      color
+      (choose_int
+         (at_point x y q)
+         color
+         (choose_int
+            (at_point x y r)
+            color
+            (choose_int (at_point x y s) color (board_cell b x y))))
+  
+  predicate inserted_points (before: username_tetris_rules__board) (after: username_tetris_rules__board) (p: username_tetris_rules__cell) (q: username_tetris_rules__cell) (r: username_tetris_rules__cell) (s: username_tetris_rules__cell) (color: 
+    Moonbit_builtin_prelude_Int.t) =
+    forall x : Moonbit_builtin_prelude_Int.t.
+      forall y : Moonbit_builtin_prelude_Int.t.
+        ((((Moonbit_builtin_prelude_Int.le
+               (Moonbit_builtin_prelude_Int.of_int 0)
+               x)
+             /\
+             (Moonbit_builtin_prelude_Int.lt
+                 x
+                 (Moonbit_builtin_prelude_Int.of_int 10)))
+            /\
+            (Moonbit_builtin_prelude_Int.le
+                (Moonbit_builtin_prelude_Int.of_int 0)
+                y))
+           /\
+           (Moonbit_builtin_prelude_Int.lt y (height before)))
+          ->
+          (Moonbit_builtin_prelude_Int.eq
+              (board_cell after x y)
+              (value_after_points before x y p q r s color))
+  
+  predicate award_post (k: Moonbit_builtin_prelude_Int.t) (level: Moonbit_builtin_prelude_Int.t) (result: 
+    Moonbit_builtin_prelude_Int.t) =
+    ((Moonbit_builtin_prelude_Int.le
+         (Moonbit_builtin_prelude_Int.of_int 0)
+         result)
+       /\
+       (Moonbit_builtin_prelude_Int.le
+           result
+           (Moonbit_builtin_prelude_Int.of_int 16000)))
+      /\
+      (Moonbit_builtin_prelude_Int.eq
+          result
+          (Moonbit_builtin_prelude_Int.mul (base_model k) level))
+  
+  predicate saturation_post (previous: Moonbit_builtin_prelude_Int.t) (delta: 
+    Moonbit_builtin_prelude_Int.t) (cap: Moonbit_builtin_prelude_Int.t) (result: 
+    Moonbit_builtin_prelude_Int.t) =
+    ((Moonbit_builtin_prelude_Int.le previous result)
+       /\
+       (Moonbit_builtin_prelude_Int.le result cap))
+      /\
+      (Moonbit_builtin_prelude_Int.eq
+          result
+          (choose_int
+             (Moonbit_builtin_prelude_Int.gt
+                 (Moonbit_builtin_prelude_Int.add previous delta)
+                 cap)
+             cap
+             (Moonbit_builtin_prelude_Int.add previous delta)))
+  
+  predicate settle_post (b: username_tetris_rules__board) (score: Moonbit_builtin_prelude_Int.t) (lines: 
+    Moonbit_builtin_prelude_Int.t) (result: username_tetris_rules__settlement) =
+    (((((((board_inv (result.username_tetris_rules__Settlement__board))
+            /\
+            (Moonbit_builtin_prelude_Int.eq
+                (height (result.username_tetris_rules__Settlement__board))
+                (Moonbit_builtin_prelude_Int.of_int 24)))
+           /\
+           (Moonbit_builtin_prelude_Int.eq
+               (full_count (result.username_tetris_rules__Settlement__board))
+               (Moonbit_builtin_prelude_Int.of_int 0)))
+          /\
+          (Moonbit_builtin_prelude_Int.le
+              (Moonbit_builtin_prelude_Int.of_int 0)
+              (result.username_tetris_rules__Settlement__cleared)))
+         /\
+         (Moonbit_builtin_prelude_Int.le
+             (result.username_tetris_rules__Settlement__cleared)
+             (Moonbit_builtin_prelude_Int.of_int 4)))
+        /\
+        (Moonbit_builtin_prelude_Int.eq
+            (occupied (result.username_tetris_rules__Settlement__board))
+            (Moonbit_builtin_prelude_Int.sub
+                (Moonbit_builtin_prelude_Int.add
+                    (occupied b)
+                    (Moonbit_builtin_prelude_Int.of_int 4))
+                (Moonbit_builtin_prelude_Int.mul
+                    (Moonbit_builtin_prelude_Int.of_int 10)
+                    (result.username_tetris_rules__Settlement__cleared)))))
+       /\
+       (saturation_post
+          score
+          (Moonbit_builtin_prelude_Int.mul
+              (base_model (result.username_tetris_rules__Settlement__cleared))
+              (level_model lines))
+          (Moonbit_builtin_prelude_Int.of_int 2000000000)
+          (result.username_tetris_rules__Settlement__score)))
+      /\
+      (saturation_post
+         lines
+         (result.username_tetris_rules__Settlement__cleared)
+         (Moonbit_builtin_prelude_Int.of_int 1000000000)
+         (result.username_tetris_rules__Settlement__lines))
+  
+  predicate level_post (n: Moonbit_builtin_prelude_Int.t) (result: Moonbit_builtin_prelude_Int.t) =
+    ((Moonbit_builtin_prelude_Int.le
+         (Moonbit_builtin_prelude_Int.of_int 1)
+         result)
+       /\
+       (Moonbit_builtin_prelude_Int.le
+           result
+           (Moonbit_builtin_prelude_Int.of_int 20)))
+      /\
+      (Moonbit_builtin_prelude_Int.eq result (level_model n))
+  
+  predicate gravity_post (level: Moonbit_builtin_prelude_Int.t) (result: 
+    Moonbit_builtin_prelude_Int.t) =
+    ((Moonbit_builtin_prelude_Int.le
+         (Moonbit_builtin_prelude_Int.of_int 80)
+         result)
+       /\
+       (Moonbit_builtin_prelude_Int.le
+           result
+           (Moonbit_builtin_prelude_Int.of_int 1000)))
+      /\
+      (Moonbit_builtin_prelude_Int.eq
+          result
+          (choose_int
+             (Moonbit_builtin_prelude_Int.lt
+                 (Moonbit_builtin_prelude_Int.sub
+                     (Moonbit_builtin_prelude_Int.of_int 1000)
+                     (Moonbit_builtin_prelude_Int.mul
+                         (Moonbit_builtin_prelude_Int.of_int 50)
+                         (Moonbit_builtin_prelude_Int.sub
+                             level
+                             (Moonbit_builtin_prelude_Int.of_int 1))))
+                 (Moonbit_builtin_prelude_Int.of_int 80))
+             (Moonbit_builtin_prelude_Int.of_int 80)
+             (Moonbit_builtin_prelude_Int.sub
+                 (Moonbit_builtin_prelude_Int.of_int 1000)
+                 (Moonbit_builtin_prelude_Int.mul
+                     (Moonbit_builtin_prelude_Int.of_int 50)
+                     (Moonbit_builtin_prelude_Int.sub
+                         level
+                         (Moonbit_builtin_prelude_Int.of_int 1))))))
+  
+  function gravity_model (lv: Moonbit_builtin_prelude_Int.t) : Moonbit_builtin_prelude_Int.t =
+    choose_int
+      (Moonbit_builtin_prelude_Int.lt
+          (Moonbit_builtin_prelude_Int.sub
+              (Moonbit_builtin_prelude_Int.of_int 1000)
+              (Moonbit_builtin_prelude_Int.mul
+                  (Moonbit_builtin_prelude_Int.of_int 50)
+                  (Moonbit_builtin_prelude_Int.sub
+                      lv
+                      (Moonbit_builtin_prelude_Int.of_int 1))))
+          (Moonbit_builtin_prelude_Int.of_int 80))
+      (Moonbit_builtin_prelude_Int.of_int 80)
+      (Moonbit_builtin_prelude_Int.sub
+          (Moonbit_builtin_prelude_Int.of_int 1000)
+          (Moonbit_builtin_prelude_Int.mul
+              (Moonbit_builtin_prelude_Int.of_int 50)
+              (Moonbit_builtin_prelude_Int.sub
+                  lv
+                  (Moonbit_builtin_prelude_Int.of_int 1))))
+  
+  predicate ordered_lines (a: Moonbit_builtin_prelude_Int.t) (b: Moonbit_builtin_prelude_Int.t) =
+    ((Moonbit_builtin_prelude_Int.le (Moonbit_builtin_prelude_Int.of_int 0) a)
+       /\
+       (Moonbit_builtin_prelude_Int.le a b))
+      /\
+      (Moonbit_builtin_prelude_Int.le
+          b
+          (Moonbit_builtin_prelude_Int.of_int 1000000000))
+  
+  predicate below_cap (n: Moonbit_builtin_prelude_Int.t) =
+    (Moonbit_builtin_prelude_Int.le (Moonbit_builtin_prelude_Int.of_int 0) n)
+      /\
+      (Moonbit_builtin_prelude_Int.lt
+          n
+          (Moonbit_builtin_prelude_Int.of_int 190))
+  
+  predicate at_cap (n: Moonbit_builtin_prelude_Int.t) =
+    (Moonbit_builtin_prelude_Int.le
+        (Moonbit_builtin_prelude_Int.of_int 190)
+        n)
+      /\
+      (Moonbit_builtin_prelude_Int.le
+          n
+          (Moonbit_builtin_prelude_Int.of_int 1000000000))
+  
+  predicate step_level (n: Moonbit_builtin_prelude_Int.t) =
+    (Moonbit_builtin_prelude_Int.le (Moonbit_builtin_prelude_Int.of_int 1) n)
+      /\
+      (Moonbit_builtin_prelude_Int.lt
+          n
+          (Moonbit_builtin_prelude_Int.of_int 20))
+  
+  predicate ordered_counters (a: Moonbit_builtin_prelude_Int.t) (b: Moonbit_builtin_prelude_Int.t) (delta: 
+    Moonbit_builtin_prelude_Int.t) (cap: Moonbit_builtin_prelude_Int.t) =
+    (((((Moonbit_builtin_prelude_Int.le
+            (Moonbit_builtin_prelude_Int.of_int 0)
+            a)
+          /\
+          (Moonbit_builtin_prelude_Int.le a b))
+         /\
+         (Moonbit_builtin_prelude_Int.le b cap))
+        /\
+        (Moonbit_builtin_prelude_Int.le
+            (Moonbit_builtin_prelude_Int.of_int 0)
+            delta))
+       /\
+       (Moonbit_builtin_prelude_Int.le delta cap))
+      /\
+      (Moonbit_builtin_prelude_Int.le
+          cap
+          (Moonbit_builtin_prelude_Int.of_int 2000000000))
+  
+  let lemma level_monotone (a : Moonbit_builtin_prelude_Int.t) (b : Moonbit_builtin_prelude_Int.t) : 
+    ()
+    requires { ordered_lines a b }
+    ensures { Moonbit_builtin_prelude_Int.le (level_model a) (level_model b) }
+  = ()
+  
+  let lemma level_threshold (n : Moonbit_builtin_prelude_Int.t) : ()
+    requires { below_cap n }
+    ensures { Moonbit_builtin_prelude_Int.le
+                 (Moonbit_builtin_prelude_Int.mul
+                     (Moonbit_builtin_prelude_Int.sub
+                         (level_model n)
+                         (Moonbit_builtin_prelude_Int.of_int 1))
+                     (Moonbit_builtin_prelude_Int.of_int 10))
+                 n }
+    
+    ensures { Moonbit_builtin_prelude_Int.lt
+                 n
+                 (Moonbit_builtin_prelude_Int.mul
+                     (level_model n)
+                     (Moonbit_builtin_prelude_Int.of_int 10)) }
+  = ()
+  
+  let lemma maximum_level (n : Moonbit_builtin_prelude_Int.t) : ()
+    requires { at_cap n }
+    ensures { Moonbit_builtin_prelude_Int.eq
+                 (level_model n)
+                 (Moonbit_builtin_prelude_Int.of_int 20) }
+    
+    ensures { Moonbit_builtin_prelude_Int.eq
+                 (gravity_model (level_model n))
+                 (Moonbit_builtin_prelude_Int.of_int 80) }
+  = ()
+  
+  let lemma gravity_decreases (lv : Moonbit_builtin_prelude_Int.t) : 
+    ()
+    requires { step_level lv }
+    ensures { Moonbit_builtin_prelude_Int.gt
+                 (gravity_model lv)
+                 (gravity_model
+                    (Moonbit_builtin_prelude_Int.add
+                        lv
+                        (Moonbit_builtin_prelude_Int.of_int 1))) }
+  = ()
+  
+  let lemma saturation_monotone (a : Moonbit_builtin_prelude_Int.t) (b : 
+    Moonbit_builtin_prelude_Int.t) (delta : Moonbit_builtin_prelude_Int.t) (cap : 
+    Moonbit_builtin_prelude_Int.t) : ()
+    requires { ordered_counters a b delta cap }
+    ensures { Moonbit_builtin_prelude_Int.le
+                 (choose_int
+                    (Moonbit_builtin_prelude_Int.gt
+                        (Moonbit_builtin_prelude_Int.add a delta)
+                        cap)
+                    cap
+                    (Moonbit_builtin_prelude_Int.add a delta))
+                 (choose_int
+                    (Moonbit_builtin_prelude_Int.gt
+                        (Moonbit_builtin_prelude_Int.add b delta)
+                        cap)
+                    cap
+                    (Moonbit_builtin_prelude_Int.add b delta)) }
+  = ()
+  
+  let empty_row (_ : ()) : username_tetris_rules__row
+    returns { r -> (row_inv r)
+                     /\
+                     (Moonbit_builtin_prelude_Int.eq
+                         (row_count r)
+                         (Moonbit_builtin_prelude_Int.of_int 0))
+                     /\
+                     (not (row_full r)) }
+  = { username_tetris_rules__Row__a = (Moonbit_builtin_prelude_Int.of_int 0) ;
+      username_tetris_rules__Row__b = (Moonbit_builtin_prelude_Int.of_int 0) ;
+      username_tetris_rules__Row__c = (Moonbit_builtin_prelude_Int.of_int 0) ;
+      username_tetris_rules__Row__d = (Moonbit_builtin_prelude_Int.of_int 0) ;
+      username_tetris_rules__Row__e = (Moonbit_builtin_prelude_Int.of_int 0) ;
+      username_tetris_rules__Row__f = (Moonbit_builtin_prelude_Int.of_int 0) ;
+      username_tetris_rules__Row__g = (Moonbit_builtin_prelude_Int.of_int 0) ;
+      username_tetris_rules__Row__h = (Moonbit_builtin_prelude_Int.of_int 0) ;
+      username_tetris_rules__Row__i = (Moonbit_builtin_prelude_Int.of_int 0) ;
+      username_tetris_rules__Row__j = (Moonbit_builtin_prelude_Int.of_int 0) }
+  
+  let row_get (r : username_tetris_rules__row) (x : Moonbit_builtin_prelude_Int.t) : 
+    Moonbit_builtin_prelude_Int.t
+    requires { (Moonbit_builtin_prelude_Int.le
+                   (Moonbit_builtin_prelude_Int.of_int 0)
+                   x)
+                 /\
+                 (Moonbit_builtin_prelude_Int.lt
+                     x
+                     (Moonbit_builtin_prelude_Int.of_int 10))
+    }
+    ensures { Moonbit_builtin_prelude_Int.eq result (row_cell r x) }
+  = if (Moonbit_builtin_prelude_Int.eq
+          x
+          (Moonbit_builtin_prelude_Int.of_int 0)) then
+      (r.username_tetris_rules__Row__a)
+    else
+      (if (Moonbit_builtin_prelude_Int.eq
+             x
+             (Moonbit_builtin_prelude_Int.of_int 1)) then
+         (r.username_tetris_rules__Row__b)
+       else
+         (if (Moonbit_builtin_prelude_Int.eq
+                x
+                (Moonbit_builtin_prelude_Int.of_int 2)) then
+            (r.username_tetris_rules__Row__c)
+          else
+            (if (Moonbit_builtin_prelude_Int.eq
+                   x
+                   (Moonbit_builtin_prelude_Int.of_int 3)) then
+               (r.username_tetris_rules__Row__d)
+             else
+               (if (Moonbit_builtin_prelude_Int.eq
+                      x
+                      (Moonbit_builtin_prelude_Int.of_int 4)) then
+                  (r.username_tetris_rules__Row__e)
+                else
+                  (if (Moonbit_builtin_prelude_Int.eq
+                         x
+                         (Moonbit_builtin_prelude_Int.of_int 5)) then
+                     (r.username_tetris_rules__Row__f)
+                   else
+                     (if (Moonbit_builtin_prelude_Int.eq
+                            x
+                            (Moonbit_builtin_prelude_Int.of_int 6)) then
+                        (r.username_tetris_rules__Row__g)
+                      else
+                        (if (Moonbit_builtin_prelude_Int.eq
+                               x
+                               (Moonbit_builtin_prelude_Int.of_int 7)) then
+                           (r.username_tetris_rules__Row__h)
+                         else
+                           (if (Moonbit_builtin_prelude_Int.eq
+                                  x
+                                  (Moonbit_builtin_prelude_Int.of_int 8)) then
+                              (r.username_tetris_rules__Row__i)
+                            else (r.username_tetris_rules__Row__j)))))))))
+  
+  let is_full (r : username_tetris_rules__row) : bool
+    ensures { (result = (row_full r)) }
+  = if (Moonbit_builtin_prelude_Int.gt
+          (r.username_tetris_rules__Row__a)
+          (Moonbit_builtin_prelude_Int.of_int 0)) then
+      (if (Moonbit_builtin_prelude_Int.gt
+             (r.username_tetris_rules__Row__b)
+             (Moonbit_builtin_prelude_Int.of_int 0)) then
+         (if (Moonbit_builtin_prelude_Int.gt
+                (r.username_tetris_rules__Row__c)
+                (Moonbit_builtin_prelude_Int.of_int 0)) then
+            (if (Moonbit_builtin_prelude_Int.gt
+                   (r.username_tetris_rules__Row__d)
+                   (Moonbit_builtin_prelude_Int.of_int 0)) then
+               (if (Moonbit_builtin_prelude_Int.gt
+                      (r.username_tetris_rules__Row__e)
+                      (Moonbit_builtin_prelude_Int.of_int 0)) then
+                  (if (Moonbit_builtin_prelude_Int.gt
+                         (r.username_tetris_rules__Row__f)
+                         (Moonbit_builtin_prelude_Int.of_int 0)) then
+                     (if (Moonbit_builtin_prelude_Int.gt
+                            (r.username_tetris_rules__Row__g)
+                            (Moonbit_builtin_prelude_Int.of_int 0)) then
+                        (if (Moonbit_builtin_prelude_Int.gt
+                               (r.username_tetris_rules__Row__h)
+                               (Moonbit_builtin_prelude_Int.of_int 0)) then
+                           (if (Moonbit_builtin_prelude_Int.gt
+                                  (r.username_tetris_rules__Row__i)
+                                  (Moonbit_builtin_prelude_Int.of_int 0)) then
+                              (Moonbit_builtin_prelude_Int.gt
+                                 (r.username_tetris_rules__Row__j)
+                                 (Moonbit_builtin_prelude_Int.of_int 0))
+                            else false)
+                         else false)
+                      else false)
+                   else false)
+                else false)
+             else false)
+          else false)
+       else false)
+    else false
+  
+  let row_put (r : username_tetris_rules__row) (x : Moonbit_builtin_prelude_Int.t) (color : 
+    Moonbit_builtin_prelude_Int.t) : username_tetris_rules__row
+    requires { (row_inv r)
+                 /\
+                 (Moonbit_builtin_prelude_Int.le
+                     (Moonbit_builtin_prelude_Int.of_int 0)
+                     x)
+                 /\
+                 (Moonbit_builtin_prelude_Int.lt
+                     x
+                     (Moonbit_builtin_prelude_Int.of_int 10))
+                 /\
+                 (Moonbit_builtin_prelude_Int.eq
+                     (row_cell r x)
+                     (Moonbit_builtin_prelude_Int.of_int 0))
+                 /\
+                 (Moonbit_builtin_prelude_Int.le
+                     (Moonbit_builtin_prelude_Int.of_int 1)
+                     color)
+                 /\
+                 (Moonbit_builtin_prelude_Int.le
+                     color
+                     (Moonbit_builtin_prelude_Int.of_int 7))
+    }
+    ensures { (row_inv result)
+                /\
+                (Moonbit_builtin_prelude_Int.eq
+                    (row_count result)
+                    (Moonbit_builtin_prelude_Int.add
+                        (row_count r)
+                        (Moonbit_builtin_prelude_Int.of_int 1)))
+                /\
+                (forall q : Moonbit_builtin_prelude_Int.t.
+                   ((Moonbit_builtin_prelude_Int.le
+                        (Moonbit_builtin_prelude_Int.of_int 0)
+                        q)
+                      /\
+                      (Moonbit_builtin_prelude_Int.lt
+                          q
+                          (Moonbit_builtin_prelude_Int.of_int 10)))
+                     ->
+                     (Moonbit_builtin_prelude_Int.eq
+                         (row_cell result q)
+                         (pick_cell r q x color))) }
+  = { username_tetris_rules__Row__a =
+        (if (Moonbit_builtin_prelude_Int.eq
+               x
+               (Moonbit_builtin_prelude_Int.of_int 0)) then
+           color
+         else (r.username_tetris_rules__Row__a)) ;
+      username_tetris_rules__Row__b =
+        (if (Moonbit_builtin_prelude_Int.eq
+               x
+               (Moonbit_builtin_prelude_Int.of_int 1)) then
+           color
+         else (r.username_tetris_rules__Row__b)) ;
+      username_tetris_rules__Row__c =
+        (if (Moonbit_builtin_prelude_Int.eq
+               x
+               (Moonbit_builtin_prelude_Int.of_int 2)) then
+           color
+         else (r.username_tetris_rules__Row__c)) ;
+      username_tetris_rules__Row__d =
+        (if (Moonbit_builtin_prelude_Int.eq
+               x
+               (Moonbit_builtin_prelude_Int.of_int 3)) then
+           color
+         else (r.username_tetris_rules__Row__d)) ;
+      username_tetris_rules__Row__e =
+        (if (Moonbit_builtin_prelude_Int.eq
+               x
+               (Moonbit_builtin_prelude_Int.of_int 4)) then
+           color
+         else (r.username_tetris_rules__Row__e)) ;
+      username_tetris_rules__Row__f =
+        (if (Moonbit_builtin_prelude_Int.eq
+               x
+               (Moonbit_builtin_prelude_Int.of_int 5)) then
+           color
+         else (r.username_tetris_rules__Row__f)) ;
+      username_tetris_rules__Row__g =
+        (if (Moonbit_builtin_prelude_Int.eq
+               x
+               (Moonbit_builtin_prelude_Int.of_int 6)) then
+           color
+         else (r.username_tetris_rules__Row__g)) ;
+      username_tetris_rules__Row__h =
+        (if (Moonbit_builtin_prelude_Int.eq
+               x
+               (Moonbit_builtin_prelude_Int.of_int 7)) then
+           color
+         else (r.username_tetris_rules__Row__h)) ;
+      username_tetris_rules__Row__i =
+        (if (Moonbit_builtin_prelude_Int.eq
+               x
+               (Moonbit_builtin_prelude_Int.of_int 8)) then
+           color
+         else (r.username_tetris_rules__Row__i)) ;
+      username_tetris_rules__Row__j =
+        (if (Moonbit_builtin_prelude_Int.eq
+               x
+               (Moonbit_builtin_prelude_Int.of_int 9)) then
+           color
+         else (r.username_tetris_rules__Row__j)) }
+  
+  let rec make_rows (n : Moonbit_builtin_prelude_Int.t) : username_tetris_rules__board
+    requires { (Moonbit_builtin_prelude_Int.le
+                   (Moonbit_builtin_prelude_Int.of_int 0)
+                   n)
+                 /\
+                 (Moonbit_builtin_prelude_Int.le
+                     n
+                     (Moonbit_builtin_prelude_Int.of_int 24))
+    }
+    ensures { (board_inv result)
+                /\
+                (Moonbit_builtin_prelude_Int.eq (height result) n)
+                /\
+                (Moonbit_builtin_prelude_Int.eq
+                    (occupied result)
+                    (Moonbit_builtin_prelude_Int.of_int 0))
+                /\
+                (Moonbit_builtin_prelude_Int.eq
+                    (full_count result)
+                    (Moonbit_builtin_prelude_Int.of_int 0)) }
+    variant { n } =
+    if (Moonbit_builtin_prelude_Int.eq
+          n
+          (Moonbit_builtin_prelude_Int.of_int 0)) then
+      Username_tetris_rules__Board__End 
+    else
+      (Username_tetris_rules__Board__Rows
+         (empty_row ())
+         ((Moonbit_builtin_prelude_Int.sub
+             n
+             (Moonbit_builtin_prelude_Int.of_int 1)).make_rows))
+  
+  let rec get_at (b : username_tetris_rules__board) (x : Moonbit_builtin_prelude_Int.t) (y : 
+    Moonbit_builtin_prelude_Int.t) : Moonbit_builtin_prelude_Int.t
+    requires { (Moonbit_builtin_prelude_Int.le
+                   (Moonbit_builtin_prelude_Int.of_int 0)
+                   x)
+                 /\
+                 (Moonbit_builtin_prelude_Int.lt
+                     x
+                     (Moonbit_builtin_prelude_Int.of_int 10))
+                 /\
+                 (Moonbit_builtin_prelude_Int.le
+                     (Moonbit_builtin_prelude_Int.of_int 0)
+                     y)
+                 /\
+                 (Moonbit_builtin_prelude_Int.lt y (height b))
+    }
+    ensures { Moonbit_builtin_prelude_Int.eq result (board_cell b x y) }
+    variant { b } =
+    let __moonc_match_1 = b in
+    match __moonc_match_1 with
+    | Username_tetris_rules__Board__End  ->
+        Moonbit_builtin_prelude_Int.of_int (- 1)
+    | Username_tetris_rules__Board__Rows row tail ->
+        if (Moonbit_builtin_prelude_Int.eq
+              y
+              (Moonbit_builtin_prelude_Int.of_int 0)) then
+          (assert {
+             Moonbit_builtin_prelude_Int.eq
+                (board_cell b x y)
+                (row_cell row x) };
+           (let value = row_get row x in
+            assert {
+              Moonbit_builtin_prelude_Int.eq value (board_cell b x y) };
+            value))
+        else
+          (assert {
+             Moonbit_builtin_prelude_Int.eq
+                (board_cell b x y)
+                (board_cell
+                   tail
+                   x
+                   (Moonbit_builtin_prelude_Int.sub
+                       y
+                       (Moonbit_builtin_prelude_Int.of_int 1))) };
+           (let value =
+              get_at
+                tail
+                x
+                (Moonbit_builtin_prelude_Int.sub
+                   y
+                   (Moonbit_builtin_prelude_Int.of_int 1)) in
+            assert {
+              Moonbit_builtin_prelude_Int.eq value (board_cell b x y) };
+            value))
+    end
+  
+  let rec put_at (b : username_tetris_rules__board) (x : Moonbit_builtin_prelude_Int.t) (y : 
+    Moonbit_builtin_prelude_Int.t) (color : Moonbit_builtin_prelude_Int.t) : 
+    username_tetris_rules__board
+    requires { (board_inv b)
+                 /\
+                 (Moonbit_builtin_prelude_Int.le
+                     (Moonbit_builtin_prelude_Int.of_int 0)
+                     x)
+                 /\
+                 (Moonbit_builtin_prelude_Int.lt
+                     x
+                     (Moonbit_builtin_prelude_Int.of_int 10))
+                 /\
+                 (Moonbit_builtin_prelude_Int.le
+                     (Moonbit_builtin_prelude_Int.of_int 0)
+                     y)
+                 /\
+                 (Moonbit_builtin_prelude_Int.lt y (height b))
+                 /\
+                 (Moonbit_builtin_prelude_Int.eq
+                     (board_cell b x y)
+                     (Moonbit_builtin_prelude_Int.of_int 0))
+                 /\
+                 (Moonbit_builtin_prelude_Int.le
+                     (Moonbit_builtin_prelude_Int.of_int 1)
+                     color)
+                 /\
+                 (Moonbit_builtin_prelude_Int.le
+                     color
+                     (Moonbit_builtin_prelude_Int.of_int 7))
+    }
+    ensures { (board_inv result)
+                /\
+                (Moonbit_builtin_prelude_Int.eq (height result) (height b))
+                /\
+                (Moonbit_builtin_prelude_Int.eq
+                    (occupied result)
+                    (Moonbit_builtin_prelude_Int.add
+                        (occupied b)
+                        (Moonbit_builtin_prelude_Int.of_int 1)))
+                /\
+                (Moonbit_builtin_prelude_Int.le
+                    (full_count result)
+                    (Moonbit_builtin_prelude_Int.add
+                        (full_count b)
+                        (Moonbit_builtin_prelude_Int.of_int 1)))
+                /\
+                (forall qx : Moonbit_builtin_prelude_Int.t.
+                   forall qy : Moonbit_builtin_prelude_Int.t.
+                     ((Moonbit_builtin_prelude_Int.le
+                          (Moonbit_builtin_prelude_Int.of_int 0)
+                          qx)
+                        /\
+                        (Moonbit_builtin_prelude_Int.lt
+                            qx
+                            (Moonbit_builtin_prelude_Int.of_int 10))
+                        /\
+                        (Moonbit_builtin_prelude_Int.le
+                            (Moonbit_builtin_prelude_Int.of_int 0)
+                            qy)
+                        /\
+                        (Moonbit_builtin_prelude_Int.lt qy (height b)))
+                       ->
+                       (Moonbit_builtin_prelude_Int.eq
+                           (board_cell result qx qy)
+                           (pick_board b qx qy x y color))) }
+    variant { b } =
+    let __moonc_match_2 = b in
+    match __moonc_match_2 with
+    | Username_tetris_rules__Board__End  -> Username_tetris_rules__Board__End 
+    | Username_tetris_rules__Board__Rows row tail ->
+        if (Moonbit_builtin_prelude_Int.eq
+              y
+              (Moonbit_builtin_prelude_Int.of_int 0)) then
+          (assert {
+             Moonbit_builtin_prelude_Int.eq
+                (row_cell row x)
+                (Moonbit_builtin_prelude_Int.of_int 0) };
+           (let result =
+              Username_tetris_rules__Board__Rows (row_put row x color) tail in
+            ((((assert { board_inv result };
+                assert {
+                  Moonbit_builtin_prelude_Int.eq (height result) (height b) });
+               assert {
+                 Moonbit_builtin_prelude_Int.eq
+                    (occupied result)
+                    (Moonbit_builtin_prelude_Int.add
+                        (occupied b)
+                        (Moonbit_builtin_prelude_Int.of_int 1)) });
+              assert {
+                Moonbit_builtin_prelude_Int.le
+                   (full_count result)
+                   (Moonbit_builtin_prelude_Int.add
+                       (full_count b)
+                       (Moonbit_builtin_prelude_Int.of_int 1)) });
+             assert {
+               forall qx : Moonbit_builtin_prelude_Int.t.
+                 forall qy : Moonbit_builtin_prelude_Int.t.
+                   ((Moonbit_builtin_prelude_Int.le
+                        (Moonbit_builtin_prelude_Int.of_int 0)
+                        qx)
+                      /\
+                      (Moonbit_builtin_prelude_Int.lt
+                          qx
+                          (Moonbit_builtin_prelude_Int.of_int 10))
+                      /\
+                      (Moonbit_builtin_prelude_Int.le
+                          (Moonbit_builtin_prelude_Int.of_int 0)
+                          qy)
+                      /\
+                      (Moonbit_builtin_prelude_Int.lt qy (height b)))
+                     ->
+                     (Moonbit_builtin_prelude_Int.eq
+                         (board_cell result qx qy)
+                         (pick_board b qx qy x y color)) });
+            result))
+        else
+          (assert {
+             Moonbit_builtin_prelude_Int.eq
+                (board_cell
+                   tail
+                   x
+                   (Moonbit_builtin_prelude_Int.sub
+                       y
+                       (Moonbit_builtin_prelude_Int.of_int 1)))
+                (Moonbit_builtin_prelude_Int.of_int 0) };
+           (let result =
+              Username_tetris_rules__Board__Rows
+                row
+                (put_at
+                   tail
+                   x
+                   (Moonbit_builtin_prelude_Int.sub
+                      y
+                      (Moonbit_builtin_prelude_Int.of_int 1))
+                   color) in
+            ((((assert { board_inv result };
+                assert {
+                  Moonbit_builtin_prelude_Int.eq (height result) (height b) });
+               assert {
+                 Moonbit_builtin_prelude_Int.eq
+                    (occupied result)
+                    (Moonbit_builtin_prelude_Int.add
+                        (occupied b)
+                        (Moonbit_builtin_prelude_Int.of_int 1)) });
+              assert {
+                Moonbit_builtin_prelude_Int.le
+                   (full_count result)
+                   (Moonbit_builtin_prelude_Int.add
+                       (full_count b)
+                       (Moonbit_builtin_prelude_Int.of_int 1)) });
+             assert {
+               forall qx : Moonbit_builtin_prelude_Int.t.
+                 forall qy : Moonbit_builtin_prelude_Int.t.
+                   ((Moonbit_builtin_prelude_Int.le
+                        (Moonbit_builtin_prelude_Int.of_int 0)
+                        qx)
+                      /\
+                      (Moonbit_builtin_prelude_Int.lt
+                          qx
+                          (Moonbit_builtin_prelude_Int.of_int 10))
+                      /\
+                      (Moonbit_builtin_prelude_Int.le
+                          (Moonbit_builtin_prelude_Int.of_int 0)
+                          qy)
+                      /\
+                      (Moonbit_builtin_prelude_Int.lt qy (height b)))
+                     ->
+                     (Moonbit_builtin_prelude_Int.eq
+                         (board_cell result qx qy)
+                         (pick_board b qx qy x y color)) });
+            result))
+    end
+  
+  let rec remove_full (b : username_tetris_rules__board) : username_tetris_rules__compact
+    requires { board_inv b }
+    ensures { (board_inv (result.username_tetris_rules__Compact__board))
+                /\
+                (board_eq
+                   (result.username_tetris_rules__Compact__board)
+                   (survivors b))
+                /\
+                (Moonbit_builtin_prelude_Int.le
+                    (Moonbit_builtin_prelude_Int.of_int 0)
+                    (result.username_tetris_rules__Compact__cleared))
+                /\
+                (Moonbit_builtin_prelude_Int.le
+                    (result.username_tetris_rules__Compact__cleared)
+                    (height b))
+                /\
+                (Moonbit_builtin_prelude_Int.eq
+                    (result.username_tetris_rules__Compact__cleared)
+                    (full_count b))
+                /\
+                (Moonbit_builtin_prelude_Int.eq
+                    (Moonbit_builtin_prelude_Int.add
+                        (height
+                           (result.username_tetris_rules__Compact__board))
+                        (result.username_tetris_rules__Compact__cleared))
+                    (height b))
+                /\
+                (Moonbit_builtin_prelude_Int.eq
+                    (full_count
+                       (result.username_tetris_rules__Compact__board))
+                    (Moonbit_builtin_prelude_Int.of_int 0))
+                /\
+                (Moonbit_builtin_prelude_Int.eq
+                    (occupied (result.username_tetris_rules__Compact__board))
+                    (Moonbit_builtin_prelude_Int.sub
+                        (occupied b)
+                        (Moonbit_builtin_prelude_Int.mul
+                            (Moonbit_builtin_prelude_Int.of_int 10)
+                            (result.username_tetris_rules__Compact__cleared)))) }
+    variant { b } =
+    let __moonc_match_3 = b in
+    match __moonc_match_3 with
+    | Username_tetris_rules__Board__End  ->
+        { username_tetris_rules__Compact__board =
+            Username_tetris_rules__Board__End  ;
+          username_tetris_rules__Compact__cleared =
+            (Moonbit_builtin_prelude_Int.of_int 0) }
+    | Username_tetris_rules__Board__Rows row tail ->
+        let rest = tail.remove_full in
+        if (row.is_full) then
+          (assert {
+             Moonbit_builtin_prelude_Int.eq
+                (row_count row)
+                (Moonbit_builtin_prelude_Int.of_int 10) };
+           { username_tetris_rules__Compact__board =
+               (rest.username_tetris_rules__Compact__board) ;
+             username_tetris_rules__Compact__cleared =
+               (Moonbit_builtin_prelude_Int.add
+                  (rest.username_tetris_rules__Compact__cleared)
+                  (Moonbit_builtin_prelude_Int.of_int 1)) })
+        else
+          { username_tetris_rules__Compact__board =
+              (Username_tetris_rules__Board__Rows
+                 row
+                 (rest.username_tetris_rules__Compact__board)) ;
+            username_tetris_rules__Compact__cleared =
+              (rest.username_tetris_rules__Compact__cleared) }
+    end
+  
+  let rec prepend_empty (b : username_tetris_rules__board) (n : Moonbit_builtin_prelude_Int.t) : 
+    username_tetris_rules__board
+    requires { (board_inv b)
+                 /\
+                 (Moonbit_builtin_prelude_Int.le
+                     (Moonbit_builtin_prelude_Int.of_int 0)
+                     n)
+                 /\
+                 (Moonbit_builtin_prelude_Int.le
+                     (Moonbit_builtin_prelude_Int.add (height b) n)
+                     (Moonbit_builtin_prelude_Int.of_int 24))
+    }
+    ensures { (board_inv result)
+                /\
+                (Moonbit_builtin_prelude_Int.eq
+                    (height result)
+                    (Moonbit_builtin_prelude_Int.add (height b) n))
+                /\
+                (Moonbit_builtin_prelude_Int.eq
+                    (full_count result)
+                    (full_count b))
+                /\
+                (Moonbit_builtin_prelude_Int.eq
+                    (occupied result)
+                    (occupied b))
+                /\
+                (empty_prefix result n)
+                /\
+                (shifted_survivors b result n) }
+    variant { n } =
+    if (Moonbit_builtin_prelude_Int.eq
+          n
+          (Moonbit_builtin_prelude_Int.of_int 0)) then
+      ((assert { empty_prefix b n }; assert { shifted_survivors b b n }); b)
+    else
+      (let result =
+         Username_tetris_rules__Board__Rows
+           (empty_row ())
+           (prepend_empty
+              b
+              (Moonbit_builtin_prelude_Int.sub
+                 n
+                 (Moonbit_builtin_prelude_Int.of_int 1))) in
+       (((((assert { board_inv result };
+            assert {
+              Moonbit_builtin_prelude_Int.eq
+                 (height result)
+                 (Moonbit_builtin_prelude_Int.add (height b) n) });
+           assert {
+             Moonbit_builtin_prelude_Int.eq
+                (full_count result)
+                (full_count b) });
+          assert {
+            Moonbit_builtin_prelude_Int.eq (occupied result) (occupied b) });
+         assert { empty_prefix result n });
+        assert { shifted_survivors b result n });
+       result)
+  
+  let level (lines : Moonbit_builtin_prelude_Int.t) : Moonbit_builtin_prelude_Int.t
+    requires { (Moonbit_builtin_prelude_Int.le
+                   (Moonbit_builtin_prelude_Int.of_int 0)
+                   lines)
+                 /\
+                 (Moonbit_builtin_prelude_Int.le
+                     lines
+                     (Moonbit_builtin_prelude_Int.of_int 1000000000))
+    }
+    ensures { level_post lines result }
+  = if (Moonbit_builtin_prelude_Int.ge
+          lines
+          (Moonbit_builtin_prelude_Int.of_int 190)) then
+      (Moonbit_builtin_prelude_Int.of_int 20)
+    else
+      (assert {
+         (Moonbit_builtin_prelude_Int.le
+             (Moonbit_builtin_prelude_Int.of_int 0)
+             (Moonbit_builtin_prelude_Int.div
+                 lines
+                 (Moonbit_builtin_prelude_Int.of_int 10)))
+           /\
+           (Moonbit_builtin_prelude_Int.le
+               (Moonbit_builtin_prelude_Int.div
+                   lines
+                   (Moonbit_builtin_prelude_Int.of_int 10))
+               (Moonbit_builtin_prelude_Int.of_int 18)) };
+       (Moonbit_builtin_prelude_Int.add
+          (Moonbit_builtin_prelude_Int.of_int 1)
+          (Moonbit_builtin_prelude_Int.div
+             lines
+             (Moonbit_builtin_prelude_Int.of_int 10))))
+  
+  let saturating_add (previous : Moonbit_builtin_prelude_Int.t) (delta : 
+    Moonbit_builtin_prelude_Int.t) (cap : Moonbit_builtin_prelude_Int.t) : 
+    Moonbit_builtin_prelude_Int.t
+    requires { (Moonbit_builtin_prelude_Int.le
+                   (Moonbit_builtin_prelude_Int.of_int 0)
+                   previous)
+                 /\
+                 (Moonbit_builtin_prelude_Int.le previous cap)
+                 /\
+                 (Moonbit_builtin_prelude_Int.le
+                     (Moonbit_builtin_prelude_Int.of_int 0)
+                     delta)
+                 /\
+                 (Moonbit_builtin_prelude_Int.le delta cap)
+                 /\
+                 (Moonbit_builtin_prelude_Int.le
+                     cap
+                     (Moonbit_builtin_prelude_Int.of_int 2000000000))
+    }
+    ensures { saturation_post previous delta cap result }
+  = assert {
+      (Moonbit_builtin_prelude_Int.le
+          (Moonbit_builtin_prelude_Int.of_int 0)
+          (Moonbit_builtin_prelude_Int.sub cap delta))
+        /\
+        (Moonbit_builtin_prelude_Int.le
+            (Moonbit_builtin_prelude_Int.sub cap delta)
+            (Moonbit_builtin_prelude_Int.of_int 2000000000)) };
+    (if (Moonbit_builtin_prelude_Int.gt
+           previous
+           (Moonbit_builtin_prelude_Int.sub cap delta)) then
+       cap
+     else
+       (assert {
+          (Moonbit_builtin_prelude_Int.le
+              (Moonbit_builtin_prelude_Int.of_int 0)
+              (Moonbit_builtin_prelude_Int.add previous delta))
+            /\
+            (Moonbit_builtin_prelude_Int.le
+                (Moonbit_builtin_prelude_Int.add previous delta)
+                cap) };
+        (Moonbit_builtin_prelude_Int.add previous delta)))
+  
+  let score_award (cleared : Moonbit_builtin_prelude_Int.t) (old_level : 
+    Moonbit_builtin_prelude_Int.t) : Moonbit_builtin_prelude_Int.t
+    requires { (Moonbit_builtin_prelude_Int.le
+                   (Moonbit_builtin_prelude_Int.of_int 0)
+                   cleared)
+                 /\
+                 (Moonbit_builtin_prelude_Int.le
+                     cleared
+                     (Moonbit_builtin_prelude_Int.of_int 4))
+                 /\
+                 (Moonbit_builtin_prelude_Int.le
+                     (Moonbit_builtin_prelude_Int.of_int 1)
+                     old_level)
+                 /\
+                 (Moonbit_builtin_prelude_Int.le
+                     old_level
+                     (Moonbit_builtin_prelude_Int.of_int 20))
+    }
+    ensures { award_post cleared old_level result }
+  = let base =
+      if (Moonbit_builtin_prelude_Int.eq
+            cleared
+            (Moonbit_builtin_prelude_Int.of_int 0)) then
+        (Moonbit_builtin_prelude_Int.of_int 0)
+      else
+        (if (Moonbit_builtin_prelude_Int.eq
+               cleared
+               (Moonbit_builtin_prelude_Int.of_int 1)) then
+           (Moonbit_builtin_prelude_Int.of_int 100)
+         else
+           (if (Moonbit_builtin_prelude_Int.eq
+                  cleared
+                  (Moonbit_builtin_prelude_Int.of_int 2)) then
+              (Moonbit_builtin_prelude_Int.of_int 300)
+            else
+              (if (Moonbit_builtin_prelude_Int.eq
+                     cleared
+                     (Moonbit_builtin_prelude_Int.of_int 3)) then
+                 (Moonbit_builtin_prelude_Int.of_int 500)
+               else (Moonbit_builtin_prelude_Int.of_int 800)))) in
+    (assert {
+       (Moonbit_builtin_prelude_Int.le
+           (Moonbit_builtin_prelude_Int.of_int 0)
+           base)
+         /\
+         (Moonbit_builtin_prelude_Int.le
+             base
+             (Moonbit_builtin_prelude_Int.of_int 800)) };
+     assert {
+       (Moonbit_builtin_prelude_Int.le
+           (Moonbit_builtin_prelude_Int.of_int 0)
+           (Moonbit_builtin_prelude_Int.mul base old_level))
+         /\
+         (Moonbit_builtin_prelude_Int.le
+             (Moonbit_builtin_prelude_Int.mul base old_level)
+             (Moonbit_builtin_prelude_Int.of_int 16000)) });
+    (Moonbit_builtin_prelude_Int.mul base old_level)
+  
+  let settle_kernel (b : username_tetris_rules__board) (p : username_tetris_rules__cell) (q : username_tetris_rules__cell) (r : username_tetris_rules__cell) (s : username_tetris_rules__cell) (score : 
+    Moonbit_builtin_prelude_Int.t) (lines : Moonbit_builtin_prelude_Int.t) (color : 
+    Moonbit_builtin_prelude_Int.t) : username_tetris_rules__settlement
+    requires { settle_pre b p q r s score lines color }
+    ensures { settle_post b score lines result }
+  = let a =
+      put_at
+        b
+        (p.username_tetris_rules__Cell__x)
+        (p.username_tetris_rules__Cell__y)
+        color in
+    let a =
+      put_at
+        a
+        (q.username_tetris_rules__Cell__x)
+        (q.username_tetris_rules__Cell__y)
+        color in
+    let a =
+      put_at
+        a
+        (r.username_tetris_rules__Cell__x)
+        (r.username_tetris_rules__Cell__y)
+        color in
+    let a =
+      put_at
+        a
+        (s.username_tetris_rules__Cell__x)
+        (s.username_tetris_rules__Cell__y)
+        color in
+    ((assert { inserted_points b a p q r s color };
+      assert {
+        Moonbit_builtin_prelude_Int.le
+           (full_count a)
+           (Moonbit_builtin_prelude_Int.of_int 4) });
+     assert {
+       Moonbit_builtin_prelude_Int.eq
+          (occupied a)
+          (Moonbit_builtin_prelude_Int.add
+              (occupied b)
+              (Moonbit_builtin_prelude_Int.of_int 4)) });
+    (let compact = a.remove_full in
+     ((assert {
+         Moonbit_builtin_prelude_Int.eq
+            (compact.username_tetris_rules__Compact__cleared)
+            (full_count a) };
+       assert {
+         board_eq
+           (compact.username_tetris_rules__Compact__board)
+           (survivors a) });
+      assert {
+        (Moonbit_builtin_prelude_Int.le
+            (Moonbit_builtin_prelude_Int.of_int 0)
+            (compact.username_tetris_rules__Compact__cleared))
+          /\
+          (Moonbit_builtin_prelude_Int.le
+              (compact.username_tetris_rules__Compact__cleared)
+              (Moonbit_builtin_prelude_Int.of_int 4)) });
+     (let board =
+        prepend_empty
+          (compact.username_tetris_rules__Compact__board)
+          (compact.username_tetris_rules__Compact__cleared) in
+      (assert {
+         empty_prefix board (compact.username_tetris_rules__Compact__cleared) };
+       assert {
+         shifted_survivors
+           (compact.username_tetris_rules__Compact__board)
+           board
+           (compact.username_tetris_rules__Compact__cleared) });
+      (let old_level = lines.level in
+       assert {
+         (Moonbit_builtin_prelude_Int.le
+             (Moonbit_builtin_prelude_Int.of_int 1)
+             old_level)
+           /\
+           (Moonbit_builtin_prelude_Int.le
+               old_level
+               (Moonbit_builtin_prelude_Int.of_int 20)) };
+       (let award =
+          score_award
+            (compact.username_tetris_rules__Compact__cleared)
+            old_level in
+        assert {
+          Moonbit_builtin_prelude_Int.eq
+             award
+             (Moonbit_builtin_prelude_Int.mul
+                 (base_model
+                    (compact.username_tetris_rules__Compact__cleared))
+                 (level_model lines)) };
+        { username_tetris_rules__Settlement__board = board ;
+          username_tetris_rules__Settlement__score =
+            (saturating_add
+               score
+               award
+               (Moonbit_builtin_prelude_Int.of_int 2000000000)) ;
+          username_tetris_rules__Settlement__lines =
+            (saturating_add
+               lines
+               (compact.username_tetris_rules__Compact__cleared)
+               (Moonbit_builtin_prelude_Int.of_int 1000000000)) ;
+          username_tetris_rules__Settlement__cleared =
+            (compact.username_tetris_rules__Compact__cleared) }))))
+  
+  let gravity (level : Moonbit_builtin_prelude_Int.t) : Moonbit_builtin_prelude_Int.t
+    requires { (Moonbit_builtin_prelude_Int.le
+                   (Moonbit_builtin_prelude_Int.of_int 1)
+                   level)
+                 /\
+                 (Moonbit_builtin_prelude_Int.le
+                     level
+                     (Moonbit_builtin_prelude_Int.of_int 20))
+    }
+    ensures { gravity_post level result }
+  = (assert {
+       (Moonbit_builtin_prelude_Int.le
+           (Moonbit_builtin_prelude_Int.of_int 0)
+           (Moonbit_builtin_prelude_Int.sub
+               level
+               (Moonbit_builtin_prelude_Int.of_int 1)))
+         /\
+         (Moonbit_builtin_prelude_Int.le
+             (Moonbit_builtin_prelude_Int.sub
+                 level
+                 (Moonbit_builtin_prelude_Int.of_int 1))
+             (Moonbit_builtin_prelude_Int.of_int 19)) };
+     assert {
+       (Moonbit_builtin_prelude_Int.le
+           (Moonbit_builtin_prelude_Int.of_int 0)
+           (Moonbit_builtin_prelude_Int.mul
+               (Moonbit_builtin_prelude_Int.of_int 50)
+               (Moonbit_builtin_prelude_Int.sub
+                   level
+                   (Moonbit_builtin_prelude_Int.of_int 1))))
+         /\
+         (Moonbit_builtin_prelude_Int.le
+             (Moonbit_builtin_prelude_Int.mul
+                 (Moonbit_builtin_prelude_Int.of_int 50)
+                 (Moonbit_builtin_prelude_Int.sub
+                     level
+                     (Moonbit_builtin_prelude_Int.of_int 1)))
+             (Moonbit_builtin_prelude_Int.of_int 950)) });
+    (let interval =
+       Moonbit_builtin_prelude_Int.sub
+         (Moonbit_builtin_prelude_Int.of_int 1000)
+         (Moonbit_builtin_prelude_Int.mul
+            (Moonbit_builtin_prelude_Int.of_int 50)
+            (Moonbit_builtin_prelude_Int.sub
+               level
+               (Moonbit_builtin_prelude_Int.of_int 1))) in
+     assert {
+       (Moonbit_builtin_prelude_Int.le
+           (Moonbit_builtin_prelude_Int.of_int 50)
+           interval)
+         /\
+         (Moonbit_builtin_prelude_Int.le
+             interval
+             (Moonbit_builtin_prelude_Int.of_int 1000)) };
+     (if (Moonbit_builtin_prelude_Int.lt
+            interval
+            (Moonbit_builtin_prelude_Int.of_int 80)) then
+        (Moonbit_builtin_prelude_Int.of_int 80)
+      else interval))
+end

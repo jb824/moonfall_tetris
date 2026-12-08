@@ -1,0 +1,47 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "username/tetris/rng"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn default_weights() -> Weights
+
+pub fn draw(UInt32) -> (UInt32, Int32)
+
+pub fn draw_weighted(UInt32, Weights) -> (UInt32, Int32)?
+
+pub fn next(UInt32) -> UInt32
+
+pub fn normalize(UInt32) -> UInt32
+
+pub fn reduce_word(UInt32, Int32) -> Int32?
+
+pub fn select(Int32) -> Int32
+
+pub fn select_weighted(Weights, Int32) -> Int32
+
+pub fn total(Weights) -> Int32
+
+pub fn valid_weights(Weights) -> Bool
+
+pub fn weights_from_array(Array[Int32]) -> Weights?
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct Weights {
+  i : Int32
+  o : Int32
+  t : Int32
+  s : Int32
+  z : Int32
+  j : Int32
+  l : Int32
+}
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,6 @@
+import {
+  "username/tetris/engine",
+  "username/tetris/rules",
+}
+
+pkgtype(kind: "foreign_library")

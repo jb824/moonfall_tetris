@@ -1,0 +1,7 @@
+import {
+  "username/tetris/engine",
+  "username/tetris/rules",
+  "moonbitlang/core/async/fs",
+}
+
+pkgtype(kind: "executable")

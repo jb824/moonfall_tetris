@@ -1,0 +1,192 @@
+----
+import {
+  "moonbitlang/core/async/process",
+}
+----
+
+///|
+fn main {
+  // Playwright is the browser driver; orchestration stays in this MoonBit
+  // script. Override PLAYWRIGHT_MODULE / CHROMIUM_EXECUTABLE when needed.
+  let test_source =
+    #|import assert from 'node:assert/strict';
+    #|import { readFile, writeFile } from 'node:fs/promises';
+    #|const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || '/home/jb/dev/dc-aihub/Hyundai-Microsite/node_modules/playwright/index.mjs');
+    #|const browser = await chromium.launch({headless:true, executablePath:process.env.CHROMIUM_EXECUTABLE || '/home/jb/.cache/ms-playwright/chromium-1234/chrome-linux64/chrome',args:['--no-sandbox']});
+    #|const checks=[], errors=[], failures=[];
+    #|try {
+    #|  const page=await browser.newPage({viewport:{width:1280,height:960}});
+    #|  page.on('pageerror',e=>errors.push(e.message));
+    #|  page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+    #|  page.on('response',r=>{if(r.status()>=400)failures.push(`${r.status()} ${r.url()}`);});
+    #|  await page.addInitScript(()=>{
+    #|    let frame=null, time=0;
+    #|    window.requestAnimationFrame=callback=>{frame=callback;return 1;};
+    #|    window.__advance=ms=>{time+=ms;const callback=frame;frame=null;if(callback)callback(time);};
+    #|    const instantiate=WebAssembly.instantiate.bind(WebAssembly);
+    #|    WebAssembly.instantiate=async(...args)=>{
+    #|      const result=await instantiate(...args);
+    #|      const instance=result.instance||result;
+    #|      window.__game=instance.exports;
+    #|      window.__imports=WebAssembly.Module.imports(args[0]);
+    #|      window.__exports=WebAssembly.Module.exports(args[0]);
+    #|      window.__beforeReset={mode:window.__game.game_mode(),cell:window.__game.game_cell(0,4)};
+    #|      return result;
+    #|    };
+    #|  });
+    #|  await page.goto(process.env.TETRIS_URL || 'http://127.0.0.1:8000/',{waitUntil:'networkidle'});
+    #|  await page.waitForFunction(()=>document.getElementById('mode').textContent==='READY TO PLAY');
+    #|  assert.deepEqual(await page.evaluate(()=>window.__imports),[]);
+    #|  assert.equal((await page.evaluate(()=>window.__beforeReset)).mode,3);
+    #|  checks.push('Release artifact loaded; zero imports; safe state before reset');
+    #|  const advance=async ms=>page.evaluate(ms=>window.__advance(ms),ms);
+    #|  const snapshot=async()=>page.evaluate(()=>{
+    #|    const g=window.__game;
+    #|    return {board:Array.from({length:240},(_,i)=>g.game_cell(i%10,Math.floor(i/10))),active:Array.from({length:4},(_,i)=>[g.game_active_x(i),g.game_active_y(i)]),ghost:Array.from({length:4},(_,i)=>g.game_ghost_y(i)),piece:g.game_piece(),next:Array.from({length:5},(_,i)=>g.game_next(i)),score:g.game_score(),lines:g.game_lines(),level:g.game_level(),gravity:g.game_gravity(),seed:g.game_seed()>>>0,rng:g.game_rng()>>>0};
+    #|  });
+    #|  const key=async code=>{await page.keyboard.press(code);await advance(10);};
+    #|  await page.locator('#start').click();
+    #|  await advance(0);
+    #|  const initial=await snapshot();
+    #|  await key('ArrowRight');
+    #|  assert.equal((await snapshot()).active[0][0],initial.active[0][0]+1);
+    #|  await key('ArrowLeft');
+    #|  assert.deepEqual((await snapshot()).active,initial.active);
+    #|  await key('ArrowUp');
+    #|  assert.notDeepEqual((await snapshot()).active,initial.active);
+    #|  await key('z');
+    #|  assert.deepEqual((await snapshot()).active,initial.active);
+    #|  checks.push('Real keyboard movement and both rotation directions');
+    #|  const observed=await snapshot();
+    #|  for(let i=0;i<10;i++) assert.deepEqual(await snapshot(),observed);
+    #|  assert.deepEqual(await page.evaluate(()=>{
+    #|    const g=window.__game;
+    #|    return [g.game_cell(-1,4),g.game_cell(10,4),g.game_cell(0,24),g.game_active_x(4),g.game_active_y(-1),g.game_ghost_y(4),g.game_next(5),g.game_input(9,1),g.game_input(0,2)];
+    #|  }),Array(9).fill(-1));
+    #|  checks.push('Getters preserve state and invalid ABI arguments are rejected');
+    #|  await page.locator('#board').dispatchEvent('keydown',{code:'ArrowLeft',repeat:true,bubbles:true});
+    #|  await advance(10);
+    #|  assert.deepEqual((await snapshot()).active,observed.active);
+    #|  checks.push('OS repeat ignored');
+    #|  await page.keyboard.press('p');
+    #|  assert.equal(await page.evaluate(()=>window.__game.game_mode()),1);
+    #|  const paused=await snapshot();
+    #|  await advance(5000);
+    #|  assert.deepEqual(await snapshot(),paused);
+    #|  await page.keyboard.press('p');
+    #|  assert.equal(await page.evaluate(()=>window.__game.game_mode()),0);
+    #|  await advance(5000);
+    #|  assert.deepEqual(await snapshot(),paused);
+    #|  checks.push('Keyboard pause/resume and discarded paused wall time');
+    #|  await page.locator('#pause').click();
+    #|  assert.equal(await page.evaluate(()=>window.__game.game_mode()),1);
+    #|  await page.locator('#pause').click();
+    #|  assert.equal(await page.evaluate(()=>window.__game.game_mode()),0);
+    #|  checks.push('Pointer pause/resume controls');
+    #|  await page.keyboard.down('ArrowLeft');await advance(10);
+    #|  await page.locator('#seed').focus();
+    #|  assert.equal(await page.evaluate(()=>window.__game.game_mode()),1);
+    #|  await page.keyboard.up('ArrowLeft');
+    #|  const unfocused=await snapshot();await advance(5000);
+    #|  assert.deepEqual(await snapshot(),unfocused);
+    #|  await page.locator('#start').click();await advance(0);
+    #|  for(let i=0;i<20;i++) await advance(10);
+    #|  assert.equal((await snapshot()).active[0][0],unfocused.active[0][0]);
+    #|  checks.push('Focus loss pauses and clears held directions');
+    #|  await page.evaluate(()=>{Object.defineProperty(document,'hidden',{configurable:true,get:()=>true});document.dispatchEvent(new Event('visibilitychange'));});
+    #|  assert.equal(await page.evaluate(()=>window.__game.game_mode()),1);
+    #|  const hidden=await snapshot();await advance(5000);assert.deepEqual(await snapshot(),hidden);
+    #|  await page.evaluate(()=>{delete document.hidden;document.dispatchEvent(new Event('visibilitychange'));});
+    #|  assert.equal(await page.evaluate(()=>window.__game.game_mode()),1);
+    #|  checks.push('Simulated hidden-document notification pauses; visibility return does not resume');
+    #|  await page.locator('#seed').fill('4294967295');await page.locator('#seed-form button').click();await advance(0);
+    #|  assert.equal((await snapshot()).seed,4294967295);
+    #|  assert.equal(await page.locator('#seed').inputValue(),'4294967295');
+    #|  await page.locator('#seed').fill('0');await page.locator('#seed-form button').click();await advance(0);
+    #|  assert.equal((await snapshot()).seed,0x6D2B79F5);
+    #|  checks.push('Unsigned high-bit seeds and zero normalization');
+    #|  await page.locator('#seed').fill('1');await page.locator('#seed-form button').click();await advance(0);
+    #|  await advance(1000);
+    #|  assert.deepEqual((await snapshot()).active,initial.active);
+    #|  for(let i=0;i<3;i++) await advance(1000);
+    #|  const clamped=await snapshot();
+    #|  assert.equal(clamped.active[0][1],initial.active[0][1]+1);
+    #|  await page.keyboard.press('r');await advance(0);
+    #|  for(let i=0;i<4;i++) await advance(250);
+    #|  assert.deepEqual(await snapshot(),clamped);
+    #|  checks.push('250 ms frame clamp and equivalent accepted frame schedules');
+    #|  await page.keyboard.press('r');await advance(0);
+    #|  await page.keyboard.down('ArrowDown');
+    #|  for(let i=0;i<3;i++)await advance(10);
+    #|  await page.keyboard.up('ArrowDown');
+    #|  assert.equal((await snapshot()).active[0][1],initial.active[0][1]+1);
+    #|  assert.equal((await snapshot()).score,0);
+    #|  checks.push('Held soft drop uses the shared 30 ms fall interval without bonus');
+    #|  await page.keyboard.press('r');await advance(0);
+    #|  assert.deepEqual(await snapshot(),initial);
+    #|  await key('Space');
+    #|  const dropped=await snapshot();
+    #|  assert.equal(dropped.board.filter(v=>v>0).length,4);
+    #|  assert.notEqual(dropped.rng,initial.rng);
+    #|  assert.equal(dropped.score,0);
+    #|  checks.push('Zero-bonus hard drop settles once and consumes preview');
+    #|  for(let i=0;i<32 && await page.evaluate(()=>window.__game.game_mode())===0;i++)await key('Space');
+    #|  assert.equal(await page.evaluate(()=>window.__game.game_mode()),2);
+    #|  const ended=await snapshot();await advance(5000);assert.deepEqual(await snapshot(),ended);
+    #|  await page.keyboard.press('r');await advance(0);assert.deepEqual(await snapshot(),initial);
+    #|  checks.push('Game over freezes the state; keyboard restart restores the seeded game');
+    #|  let replayResult=null;
+    #|  const replayPath=process.env.TETRIS_REPLAY || 'fixtures/replay.json';
+    #|  if(replayPath) {
+    #|    const replay=JSON.parse(await readFile(replayPath,'utf8'));
+    #|    await page.locator('#seed').fill(String(replay.seed));await page.locator('#seed-form button').click();await advance(0);
+    #|    let firstClear=false,threshold=false,previousLines=0;
+    #|    for(const move of replay.moves) {
+    #|      for(let i=0;i<move.rotations;i++) await key('ArrowUp');
+    #|      // Moves can specify ordered key actions instead of an origin. This
+    #|      // keeps the replay independent of JavaScript game geometry.
+    #|      for(const action of move.keys || []) await key(action);
+    #|      const shift=move.shift ?? (move.x===undefined ? 0 : move.x-3);
+    #|      for(let i=0;i<Math.abs(shift);i++) await key(shift<0?'ArrowLeft':'ArrowRight');
+    #|      await key('Space');
+    #|      const settled=await snapshot();
+    #|      if(previousLines===0 && settled.lines>0) {firstClear=true;assert.ok(settled.score>0);}
+    #|      if(previousLines<10 && settled.lines>=10) {threshold=true;assert.equal(settled.level,2);assert.equal(settled.gravity,950);}
+    #|      previousLines=settled.lines;
+    #|    }
+    #|    replayResult=await snapshot();
+    #|    for(const name of ['score','lines','level','piece']) assert.deepEqual(replayResult[name],replay.expected[name],`Replay ${name}`);
+    #|    assert.equal(replayResult.rng,replay.expected.random);
+    #|    assert.deepEqual(replayResult.next,replay.expected.queue);
+    #|    assert.deepEqual(replayResult.board,replay.expected.board.flat());
+    #|    assert.equal(await page.evaluate(()=>window.__game.game_mode()),replay.expected.mode);
+    #|    assert.deepEqual(replayResult.active,[[5,3],[3,4],[4,4],[5,4]]);
+    #|    // Private fall/grounded/reset timers are compared in the MoonBit
+    #|    // replay test; they deliberately have no release ABI exports.
+    #|    assert.equal(firstClear,true);assert.equal(threshold,true);
+    #|    assert.ok(replayResult.lines>=10);assert.ok(replayResult.level>=2);
+    #|    assert.equal(await page.locator('#lines').textContent(),String(replayResult.lines));
+    #|    assert.equal(await page.locator('#level').textContent(),String(replayResult.level));
+    #|    checks.push(`Ordinary keyboard replay clears ${replayResult.lines} rows and reaches level ${replayResult.level}`);
+    #|  }
+    #|  await page.screenshot({path:'/tmp/tetris-browser.png',fullPage:true});
+    #|  await page.setViewportSize({width:375,height:812});
+    #|  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+    #|  await page.screenshot({path:'/tmp/tetris-mobile.png',fullPage:true});
+    #|  checks.push('Desktop and 375px viewport render without horizontal overflow');
+    #|  assert.deepEqual(errors,[]);assert.deepEqual(failures,[]);
+    #|  const wasmSha256=await page.evaluate(async()=>{const bytes=await (await fetch('./game.wasm')).arrayBuffer();return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('');});
+    #|  const report={browser:await browser.version(),url:page.url(),wasmSha256,checks,errors,assetFailures:failures,imports:await page.evaluate(()=>window.__imports),exports:await page.evaluate(()=>window.__exports),replay:replayResult,secondEngine:'Not tested: no second browser engine is installed.'};
+    #|  await writeFile('/tmp/tetris-browser-report.json',JSON.stringify(report,null,2));
+    #|  await writeFile('docs/browser-report.json',JSON.stringify(report,null,2));
+    #|  console.log(JSON.stringify({browser:report.browser,wasmSha256,checks,errors,assetFailures:failures,report:'docs/browser-report.json'},null,2));
+    #|} finally {await browser.close();}
+  let result = @process.Cmd(
+    "node",
+    ["--input-type=module", "-e", test_source],
+    accepted_exit_code=code => code == 0,
+  ).run()
+  if result.exit_code != 0 {
+    fail("Browser acceptance failed")
+  }
+}

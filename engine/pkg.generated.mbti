@@ -1,0 +1,60 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "username/tetris/engine"
+
+import {
+  "username/tetris/rules",
+}
+
+// Values
+pub fn cells(Int32, Int32, Int32, Int32) -> Array[@rules.Cell]
+
+pub fn clear_inputs(Game) -> Unit
+
+pub fn create(UInt32) -> Game
+
+pub fn fits(Game, Int32, Int32, Int32) -> Bool
+
+pub fn input(Game, Int32, Int32) -> Int32
+
+pub fn landing(Game) -> Int32
+
+pub fn lock(Game) -> Unit
+
+pub fn offset(Int32, Int32, Int32) -> @rules.Cell
+
+pub fn rotate(Game, Int32) -> Bool
+
+pub fn shift(Game, Int32, Int32) -> Bool
+
+pub fn step(Game) -> Unit
+
+// Errors
+
+// Types and methods
+pub(all) struct Game {
+  mut board : @rules.Board
+  mut piece : Int32
+  mut rotation : Int32
+  mut x : Int32
+  mut y : Int32
+  queue : Array[Int32]
+  seed : UInt32
+  mut random : UInt32
+  mut score : Int32
+  mut lines : Int32
+  mut mode : Int32
+  mut fall : Int32
+  mut grounded : Int32
+  mut resets : Int32
+  mut left : Bool
+  mut right : Bool
+  mut down : Bool
+  mut direction : Int32
+  mut repeat_time : Int32
+  mut repeated : Bool
+  edges : Array[(Int32, Bool)]
+}
+
+// Type aliases
+
+// Traits

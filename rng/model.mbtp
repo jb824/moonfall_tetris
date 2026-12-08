@@ -1,0 +1,36 @@
+///|
+predicate weights_inv(w : Weights) {
+  0 < w.i && w.i <= 65535 &&
+  0 < w.o && w.o <= 65535 &&
+  0 < w.t && w.t <= 65535 &&
+  0 < w.s && w.s <= 65535 &&
+  0 < w.z && w.z <= 65535 &&
+  0 < w.j && w.j <= 65535 &&
+  0 < w.l && w.l <= 65535 &&
+  w.i + w.o + w.t + w.s + w.z + w.j + w.l <= 65535
+}
+
+///|
+fn model_total(w : Weights) -> Int32 {
+  w.i + w.o + w.t + w.s + w.z + w.j + w.l
+}
+
+///|
+predicate selection_post(w : Weights, ticket : Int32, piece : Int32) {
+  (piece == 0 && 0 <= ticket && ticket < w.i) ||
+  (piece == 1 && w.i <= ticket && ticket < w.i + w.o) ||
+  (piece == 2 && w.i + w.o <= ticket && ticket < w.i + w.o + w.t) ||
+  (piece == 3 && w.i + w.o + w.t <= ticket && ticket < w.i + w.o + w.t + w.s) ||
+  (piece == 4 && w.i + w.o + w.t + w.s <= ticket && ticket < w.i + w.o + w.t + w.s + w.z) ||
+  (piece == 5 && w.i + w.o + w.t + w.s + w.z <= ticket && ticket < w.i + w.o + w.t + w.s + w.z + w.j) ||
+  (piece == 6 && w.i + w.o + w.t + w.s + w.z + w.j <= ticket && ticket < model_total(w))
+}
+
+///|
+lemma selection_unique(w : Weights, ticket : Int32, a : Int32, b : Int32) where {
+  proof_require: weights_inv(w),
+  proof_require: selection_post(w, ticket, a),
+  proof_require: selection_post(w, ticket, b),
+  proof_ensure: a == b,
+} {
+}

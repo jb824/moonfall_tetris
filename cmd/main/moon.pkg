@@ -1,0 +1,5 @@
+// import {
+//   "username/tetris" @lib,
+// }
+
+pkgtype(kind: "executable")

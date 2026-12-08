@@ -1,0 +1,94 @@
+$ moon fmt
+Finished. moon: ran 7 tasks, now up to date
+
+
+$ moon check --target wasm --deny-warn
+Finished. moon: ran 12 tasks, now up to date
+
+
+$ moonx scripts/prove.mbtx --deny-warn
+Found prover CVC4 version 1.8 (alternative: strings+counterexamples)
+Found prover CVC4 version 1.8 (alternative: strings)
+Found prover CVC4 version 1.8 (alternative: counterexamples)
+Found prover CVC4 version 1.8, OK.
+4 prover(s) added
+Save config to /tmp/moonbit-tetris-prove-.25230.570aa62e/why3.conf
+warning: cannot read config file /tmp/moonbit-tetris-prove-.25230.570aa62e/why3.conf:
+  /tmp/moonbit-tetris-prove-.25230.570aa62e/why3.conf: No such file or directory
+
+WHY3DATA=/home/jb/.moon/share/why3
+WHY3LIB=/home/jb/.moon/lib/why3
+moon prove --why3-config _build/why3.conf --deny-warn
+username/tetris/rng
+  Succeeded: 6 goals proved
+
+username/tetris/rules
+  Succeeded: 88 goals proved
+
+Summary:
+  2 of 2 packages proved
+  94 goals proved
+
+
+$ moon test --target wasm --deny-warn
+Total tests: 26, passed: 26, failed: 0.
+
+
+$ moon test --target wasm --release --deny-warn
+Total tests: 26, passed: 26, failed: 0.
+
+
+$ moon test rules rng engine --target js --deny-warn
+Total tests: 25, passed: 25, failed: 0.
+
+
+$ moon info
+Finished. moon: ran 7 tasks, now up to date
+
+
+$ moon fmt
+Finished. moon: ran 1 task, now up to date
+
+
+$ moonx scripts/build_web.mbtx
+Staged release in dist/ from /home/jb/dev/moon/tetris/_build/wasm/release/build/web_api/web_api.wasm
+Finished. moon: ran 4 tasks, now up to date
+
+
+$ moonx scripts/browser_check.mbtx
+{
+  "browser": "151.0.7922.34",
+  "wasmSha256": "8842b5766fb3b24e2581d296cc0610baf079f8ed04550864d593ada29b64bb9d",
+  "checks": [
+    "Release artifact loaded; zero imports; safe state before reset",
+    "Real keyboard movement and both rotation directions",
+    "Getters preserve state and invalid ABI arguments are rejected",
+    "OS repeat ignored",
+    "Keyboard pause/resume and discarded paused wall time",
+    "Pointer pause/resume controls",
+    "Focus loss pauses and clears held directions",
+    "Simulated hidden-document notification pauses; visibility return does not resume",
+    "Unsigned high-bit seeds and zero normalization",
+    "250 ms frame clamp and equivalent accepted frame schedules",
+    "Held soft drop uses the shared 30 ms fall interval without bonus",
+    "Zero-bonus hard drop settles once and consumes preview",
+    "Game over freezes the state; keyboard restart restores the seeded game",
+    "Ordinary keyboard replay clears 12 rows and reaches level 2",
+    "Desktop and 375px viewport render without horizontal overflow"
+  ],
+  "errors": [],
+  "assetFailures": [],
+  "report": "docs/browser-report.json"
+}
+
+
+$ sha256sum rules/arithmetic.mbt rules/arithmetic.mbtp rules/board.mbt rules/board.mbtp rng/stream.mbt rng/weights.mbt rng/model.mbtp dist/game.wasm fixtures/replay.json
+cbb3095d9b4c63e38e04ded96dc7c31d8886c5a42f79ec5997648ef85918b1f9  rules/arithmetic.mbt
+fb9d4ba4ed3ca538dc5f70fdeedc32198872617c9aab4be29d609571a961e700  rules/arithmetic.mbtp
+e9a15d9a8dda5fe047a3979a4b7764b970bbdf69b16150b2cb2237cac38d3e21  rules/board.mbt
+354f5bf75098775e21dc39b7549a76d76c7293abe22717d9880437d9d6a1db8d  rules/board.mbtp
+a2ddb26235c24fa4ceaa86f6a85e73b5b02b75443eaa281d10fcdb2bf5889f1b  rng/stream.mbt
+91286d1b6e9cfc72f9aecdc42c6b398a91890c40acef40069c268cc892b75066  rng/weights.mbt
+75376d83d2e9d30978c4a772669e417c7347269f6ce460a60c1779916ed7bf38  rng/model.mbtp
+8842b5766fb3b24e2581d296cc0610baf079f8ed04550864d593ada29b64bb9d  dist/game.wasm
+29a79943703f8874ebd825357b50a303572015044c15c7f2e71b494d8de331af  fixtures/replay.json

@@ -1,0 +1,83 @@
+----
+import {
+  "moonbitlang/core/async/process",
+  "moonbitlang/core/async/fs",
+  "moonbitlang/core/env",
+  "moonbitlang/core/path",
+}
+----
+
+///|
+async fn capture(program : String, args : Array[String]) -> String {
+  let result = @process.Cmd(program, args, accepted_exit_code=code => code == 0).run(
+    stdout=Collect,
+    stderr=Collect,
+  )
+  result.stdout_text() + result.stderr_text()
+}
+
+///|
+fn main {
+  let moon_command = capture("which", ["moon"]).trim().to_owned()
+  let moon_binary = @fs.realpath(moon_command)
+  let installation = @path.Path(moon_binary).dirname().dirname().to_string()
+  let why3_data = @env.get_env_var("WHY3DATA").unwrap_or(
+    installation + "/share/why3",
+  )
+  let why3_lib = @env.get_env_var("WHY3LIB").unwrap_or(
+    installation + "/lib/why3",
+  )
+  guard @fs.exists(why3_data + "/provers-detection-data.conf") else {
+    fail(
+      "Missing bundled Why3 data: " + why3_data + "; set WHY3DATA to override",
+    )
+  }
+  guard @fs.exists(why3_lib + "/why3server") else {
+    fail(
+      "Missing bundled Why3 server: " + why3_lib + "; set WHY3LIB to override",
+    )
+  }
+  let records : Array[String] = []
+  let capabilities = [
+    ("moon", ["version", "--all"]),
+    ("moon", ["check", "--help"]),
+    ("moon", ["test", "--help"]),
+    ("moon", ["prove", "--help"]),
+    ("moon", ["build", "--help"]),
+    ("moonx", ["--help"]),
+    ("why3", ["--version"]),
+    ("cvc4", ["--version"]),
+  ]
+  for capability in capabilities {
+    let (program, args) = capability
+    let output = capture(program, args)
+    records.push("$ " + program + " " + args.join(" ") + "\n" + output)
+  }
+  @fs.mkdir("docs/evidence", recursive=true, allow_existing=true)
+  @fs.write_text("docs/evidence/toolchain.txt", records.join("\n\n"))
+  @fs.mkdir("_build", allow_existing=true)
+  // Generate fresh configuration using the system Why3's own detector. Keeping
+  // its partial_prover entries lets bundled Why3 resolve its matching drivers.
+  let temporary = @fs.tmpdir(prefix="moonbit-tetris-prove-")
+  let detected = temporary + "/why3.conf"
+  println(capture("why3", ["config", "--config", detected, "detect"]))
+  let config = "_build/why3.conf"
+  @fs.write_text(config, @fs.read_text(detected))
+  let args = ["prove", "--why3-config", config]
+  for arg in @env.args()[1:] {
+    args.push(arg)
+  }
+  println("WHY3DATA=" + why3_data)
+  println("WHY3LIB=" + why3_lib)
+  println("moon " + args.join(" "))
+  // Why3 uses a local server process: restricted IPC sandboxes may require
+  // approving this script outside the sandbox. A timeout is never a proof pass.
+  ignore(
+    @process.Cmd(
+      "moon",
+      args,
+      extra_env={ "WHY3DATA": why3_data, "WHY3LIB": why3_lib },
+      accepted_exit_code=code => code == 0,
+    ).run(),
+  )
+}

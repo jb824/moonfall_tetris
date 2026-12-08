@@ -1,0 +1,61 @@
+///|
+predicate award_post(k : Int32, level : Int32, result : Int32) {
+  0 <= result && result <= 16000 && result == base_model(k) * level
+}
+///|
+predicate saturation_post(previous : Int32, delta : Int32, cap : Int32, result : Int32) {
+  previous <= result && result <= cap && result == choose_int(previous + delta > cap,cap,previous + delta)
+}
+///|
+predicate level_post(n : Int32, result : Int32) {
+  1 <= result && result <= 20 && result == level_model(n)
+}
+///|
+predicate gravity_post(level : Int32, result : Int32) {
+  80 <= result && result <= 1000 && result == choose_int(1000 - 50 * (level - 1) < 80,80,1000 - 50 * (level - 1))
+}
+
+///|
+lemma level_monotone(a : Int32, b : Int32) where {
+  proof_require: ordered_lines(a,b),
+  proof_ensure: level_model(a) <= level_model(b),
+} {}
+
+///|
+lemma level_threshold(n : Int32) where {
+  proof_require: below_cap(n),
+  proof_ensure: (level_model(n) - 1) * 10 <= n,
+  proof_ensure: n < level_model(n) * 10,
+} {}
+
+///|
+lemma maximum_level(n : Int32) where {
+  proof_require: at_cap(n),
+  proof_ensure: level_model(n) == 20,
+  proof_ensure: gravity_model(level_model(n)) == 80,
+} {}
+
+///|
+fn gravity_model(lv : Int32) -> Int32 { choose_int(1000 - 50 * (lv - 1) < 80,80,1000 - 50 * (lv - 1)) }
+
+///|
+lemma gravity_decreases(lv : Int32) where {
+  proof_require: step_level(lv),
+  proof_ensure: gravity_model(lv) > gravity_model(lv + 1),
+} {}
+
+///|
+lemma saturation_monotone(a : Int32, b : Int32, delta : Int32, cap : Int32) where {
+  proof_require: ordered_counters(a,b,delta,cap),
+  proof_ensure: choose_int(a + delta > cap,cap,a + delta) <= choose_int(b + delta > cap,cap,b + delta),
+} {}
+///|
+predicate ordered_lines(a : Int32, b : Int32) { 0 <= a && a <= b && b <= 1000000000 }
+///|
+predicate below_cap(n : Int32) { 0 <= n && n < 190 }
+///|
+predicate at_cap(n : Int32) { 190 <= n && n <= 1000000000 }
+///|
+predicate step_level(n : Int32) { 1 <= n && n < 20 }
+///|
+predicate ordered_counters(a : Int32, b : Int32, delta : Int32, cap : Int32) { 0 <= a && a <= b && b <= cap && 0 <= delta && delta <= cap && cap <= 2000000000 }

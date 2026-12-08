@@ -1,0 +1,112 @@
+----
+import {
+  "moonbitlang/core/async/process",
+  "moonbitlang/core/async/fs",
+  "moonbitlang/core/json",
+}
+----
+
+///|
+async fn capture(program : String, args : Array[String]) -> String {
+  let result = @process.Cmd(program, args, accepted_exit_code=code => code == 0).run(
+    stdout=Collect,
+  )
+  result.stdout_text()
+}
+
+///|
+fn main {
+  let build = capture("moon", [
+    "build", "--target", "wasm", "--release", "--deny-warn", "--output-json", "web_api",
+  ])
+  let mut artifact : String? = None
+  for line in build.split("\n") {
+    if line.is_empty() {
+      continue
+    }
+    let record = @json.parse(line)
+    match record {
+      {
+        "$message_type": "artifact",
+        "package": "username/tetris/web_api",
+        "target_backend": "wasm",
+        "path": String(path),
+        ..
+      } => {
+        if artifact is Some(_) {
+          fail("The build returned duplicate web_api artifacts")
+        }
+        artifact = Some(path)
+      }
+      _ => println(line)
+    }
+  }
+  guard artifact is Some(path) else {
+    fail("No release WASM artifact for username/tetris/web_api in build output")
+  }
+  guard path.has_suffix(".wasm") else {
+    fail("The web_api artifact does not have the expected .wasm extension")
+  }
+  let wasm = @fs.read_binary(path)
+  guard wasm.length() >= 8 &&
+    wasm[0] == 0 &&
+    wasm[1] == 0x61 &&
+    wasm[2] == 0x73 &&
+    wasm[3] == 0x6d &&
+    wasm[4] == 1 &&
+    wasm[5] == 0 &&
+    wasm[6] == 0 &&
+    wasm[7] == 0 else {
+    fail("Selected artifact does not have a WebAssembly v1 header")
+  }
+  @fs.mkdir("dist", allow_existing=true)
+  @fs.write_binary("dist/game.wasm", wasm)
+  for name in ["index.html", "app.js", "styles.css"] {
+    @fs.write_binary("dist/" + name, @fs.read_binary("web/" + name))
+  }
+  let revision = capture("git", ["rev-parse", "--verify", "--quiet", "HEAD"]) catch {
+    _ => "uncommitted repository"
+  }
+  let status = capture("git", ["status", "--short"])
+  let digests = capture("sha256sum", [
+    "dist/index.html", "dist/app.js", "dist/styles.css", "dist/game.wasm",
+  ])
+  let sources : Array[String] = [
+    "moon.mod", "moon.pkg", "scripts/build_web.mbtx",
+  ]
+  for
+    optional in [
+      "fixtures/replay.json", "scripts/browser_check.mbtx", "scripts/prove.mbtx",
+      "scripts/validate.mbtx",
+    ] {
+    if @fs.exists(optional) {
+      sources.push(optional)
+    }
+  }
+  for directory in ["rules", "rng", "engine", "web_api"] {
+    for name in @fs.readdir(directory, sort=true) {
+      if name.has_suffix(".mbt") ||
+        name.has_suffix(".mbtp") ||
+        name == "moon.pkg" {
+        sources.push(directory + "/" + name)
+      }
+    }
+  }
+  let source_digests = capture("sha256sum", sources)
+  let toolchain = capture("moon", ["version", "--all"])
+  let timestamp = capture("date", ["-u", "+%Y-%m-%dT%H:%M:%SZ"])
+  let manifest : Json = {
+    "ruleset": "moonbit-tetris-v1",
+    "built_at_utc": timestamp.trim().to_owned(),
+    "revision": revision.trim().to_owned(),
+    "working_tree_status": status,
+    "command": "moon build --target wasm --release --deny-warn --output-json web_api",
+    "artifact": path,
+    "toolchain": toolchain,
+    "sha256": digests,
+    "source_sha256": source_digests,
+    "validation": "See docs/verification.md for the checks performed against this release. Staging alone is not validation.",
+  }
+  @fs.write_text("dist/release.json", manifest.stringify(indent=2))
+  println("Staged release in dist/ from " + path)
+}

@@ -1,0 +1,43 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "username/tetris/web_api"
+
+// Values
+pub fn game_active_x(Int32) -> Int32
+
+pub fn game_active_y(Int32) -> Int32
+
+pub fn game_cell(Int32, Int32) -> Int32
+
+pub fn game_ghost_y(Int32) -> Int32
+
+pub fn game_gravity() -> Int32
+
+pub fn game_input(Int32, Int32) -> Int32
+
+pub fn game_level() -> Int32
+
+pub fn game_lines() -> Int32
+
+pub fn game_mode() -> Int32
+
+pub fn game_next(Int32) -> Int32
+
+pub fn game_piece() -> Int32
+
+pub fn game_reset(UInt32) -> Int32
+
+pub fn game_rng() -> UInt32
+
+pub fn game_score() -> Int32
+
+pub fn game_seed() -> UInt32
+
+pub fn game_step() -> Int32
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

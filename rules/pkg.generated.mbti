@@ -1,0 +1,54 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "username/tetris/rules"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn cell(Board, Int32, Int32) -> Int32
+
+pub fn empty_board() -> Board
+
+pub fn gravity(Int32) -> Int32
+
+pub fn legal(Board, Array[Cell]) -> Bool
+
+pub fn level(Int32) -> Int32
+
+pub fn saturating_add(Int32, Int32, Int32) -> Int32
+
+pub fn score_award(Int32, Int32) -> Int32
+
+pub fn settle(Board, Array[Cell], Int32, Int32, color? : Int32) -> Settlement?
+
+pub fn with_cell(Board, Int32, Int32, color? : Int32) -> Board
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub enum Board {
+  End
+  Rows(Row, Board)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Cell {
+  x : Int32
+  y : Int32
+}
+
+#derive(Eq, @debug.Debug)
+type Row
+
+pub(all) struct Settlement {
+  board : Board
+  score : Int32
+  lines : Int32
+  cleared : Int32
+}
+
+// Type aliases
+
+// Traits

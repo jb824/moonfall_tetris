@@ -1,0 +1,66 @@
+----
+import {
+  "moonbitlang/core/async/process",
+  "moonbitlang/core/async/fs",
+}
+----
+
+///|
+async fn run(program : String, args : Array[String]) -> String {
+  println("$ " + program + " " + args.join(" "))
+  let result = @process.Cmd(program, args, accepted_exit_code=code => code == 0).run(
+    stdout=Collect,
+    stderr=Collect,
+  )
+  let output = result.stdout_text() + result.stderr_text()
+  println(output)
+  "$ " + program + " " + args.join(" ") + "\n" + output
+}
+
+///|
+fn main {
+  @fs.mkdir("docs/evidence", recursive=true, allow_existing=true)
+  @fs.write_text(
+    "docs/evidence/validation.txt", "Validation started; no successful result recorded for this run.\n",
+  )
+  let log : Array[String] = []
+  log.push(run("moon", ["fmt"]))
+  log.push(run("moon", ["check", "--target", "wasm", "--deny-warn"]))
+  log.push(run("moonx", ["scripts/prove.mbtx", "--deny-warn"]))
+  log.push(run("moon", ["test", "--target", "wasm", "--deny-warn"]))
+  log.push(
+    run("moon", ["test", "--target", "wasm", "--release", "--deny-warn"]),
+  )
+  log.push(
+    run("moon", [
+      "test", "rules", "rng", "engine", "--target", "js", "--deny-warn",
+    ]),
+  )
+  log.push(run("moon", ["info"]))
+  log.push(run("moon", ["fmt"]))
+  log.push(run("moonx", ["scripts/build_web.mbtx"]))
+  log.push(run("moonx", ["scripts/browser_check.mbtx"]))
+  @fs.mkdir("docs/evidence", recursive=true, allow_existing=true)
+  for pkg in ["rules", "rng"] {
+    @fs.write_text(
+      "docs/evidence/" + pkg + ".proof.json",
+      @fs.read_text("_build/verif/" + pkg + "/" + pkg + ".proof.json"),
+    )
+    for name in @fs.readdir("_build/verif/" + pkg, sort=true) {
+      if name.has_suffix(".mlw") {
+        @fs.write_text(
+          "docs/evidence/" + pkg + ".mlw",
+          @fs.read_text("_build/verif/" + pkg + "/" + name),
+        )
+      }
+    }
+  }
+  log.push(
+    run("sha256sum", [
+      "rules/arithmetic.mbt", "rules/arithmetic.mbtp", "rules/board.mbt", "rules/board.mbtp",
+      "rng/stream.mbt", "rng/weights.mbt", "rng/model.mbtp", "dist/game.wasm", "fixtures/replay.json",
+    ]),
+  )
+  @fs.write_text("docs/evidence/validation.txt", log.join("\n\n"))
+  println("All validation gates passed; evidence saved in docs/evidence/.")
+}

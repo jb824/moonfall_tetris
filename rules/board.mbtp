@@ -1,0 +1,80 @@
+///|
+predicate row_inv(r : Row) { 0 <= r.a && r.a <= 7 && 0 <= r.b && r.b <= 7 && 0 <= r.c && r.c <= 7 && 0 <= r.d && r.d <= 7 && 0 <= r.e && r.e <= 7 && 0 <= r.f && r.f <= 7 && 0 <= r.g && r.g <= 7 && 0 <= r.h && r.h <= 7 && 0 <= r.i && r.i <= 7 && 0 <= r.j && r.j <= 7 }
+///|
+fn row_count(r : Row) -> Int32 { bit(r.a) + bit(r.b) + bit(r.c) + bit(r.d) + bit(r.e) + bit(r.f) + bit(r.g) + bit(r.h) + bit(r.i) + bit(r.j) }
+///|
+predicate row_full(r : Row) { r.a > 0 && r.b > 0 && r.c > 0 && r.d > 0 && r.e > 0 && r.f > 0 && r.g > 0 && r.h > 0 && r.i > 0 && r.j > 0 }
+///|
+fn height(b : Board) -> Int32 { match b { End => 0
+ Rows(_,tail) => 1 + height(tail) } }
+///|
+predicate board_inv(b : Board) { match b { End => true
+ Rows(r,tail) => row_inv(r) && board_inv(tail) && height(tail) < 24 } }
+///|
+fn occupied(b : Board) -> Int32 { match b { End => 0
+ Rows(r,tail) => row_count(r) + occupied(tail) } }
+///|
+fn full_count(b : Board) -> Int32 { match b { End => 0
+ Rows(r,tail) => choose_int(row_full(r),1,0) + full_count(tail) } }
+///|
+fn board_cell(b : Board, x : Int32, y : Int32) -> Int32 { match b { End => -1
+ Rows(r,tail) => choose_int(y==0,row_cell(r,x),board_cell(tail,x,y-1)) } }
+///|
+fn survivors(b : Board) -> Board { match b { End => End
+ Rows(r,tail) => choose_board(row_full(r),survivors(tail),Rows(r,survivors(tail))) } }
+///|
+predicate point_ok(b : Board, p : Cell) { 0 <= p.x && p.x < 10 && 0 <= p.y && p.y < height(b) && board_cell(b,p.x,p.y) == 0 }
+///|
+predicate distinct(p : Cell, q : Cell) { p.x != q.x || p.y != q.y }
+///|
+predicate settle_pre(b : Board, p : Cell, q : Cell, r : Cell, s : Cell, score : Int32, lines : Int32, color : Int32) {
+  board_inv(b) && height(b) == 24 && full_count(b) == 0 && point_ok(b,p) && point_ok(b,q) && point_ok(b,r) && point_ok(b,s) && distinct(p,q) && distinct(p,r) && distinct(p,s) && distinct(q,r) && distinct(q,s) && distinct(r,s) && 0 <= score && score <= 2000000000 && 0 <= lines && lines <= 1000000000 && 1 <= color && color <= 7
+}
+///|
+predicate settle_post(b : Board, score : Int32, lines : Int32, result : Settlement) {
+  board_inv(result.board) && height(result.board) == 24 && full_count(result.board) == 0 && 0 <= result.cleared && result.cleared <= 4 && occupied(result.board) == occupied(b) + 4 - 10 * result.cleared && saturation_post(score,base_model(result.cleared) * level_model(lines),2000000000,result.score) && saturation_post(lines,result.cleared,1000000000,result.lines)
+}
+///|
+fn pick_cell(r : Row, q : Int32, x : Int32, color : Int32) -> Int32 { choose_int(q==x,color,row_cell(r,q)) }
+///|
+fn pick_board(b : Board, qx : Int32, qy : Int32, x : Int32, y : Int32, color : Int32) -> Int32 { choose_int(qx==x,choose_int(qy==y,color,board_cell(b,qx,qy)),board_cell(b,qx,qy)) }
+///|
+predicate row_eq(a : Row, b : Row) { a.a == b.a && a.b == b.b && a.c == b.c && a.d == b.d && a.e == b.e && a.f == b.f && a.g == b.g && a.h == b.h && a.i == b.i && a.j == b.j }
+///|
+predicate board_eq(a : Board, b : Board) {
+  match a {
+    End => match b { End => true
+      Rows(_row,_tail) => false }
+    Rows(r,tail) => match b { End => false
+      Rows(s,rest) => row_eq(r,s) && board_eq(tail,rest) }
+  }
+}
+///|
+fn bit(n : Int32) -> Int32 { choose_int(n>0,1,0) }
+///|
+fn row_cell(r : Row, x : Int32) -> Int32 { choose_int(x==0,r.a,choose_int(x==1,r.b,choose_int(x==2,r.c,choose_int(x==3,r.d,choose_int(x==4,r.e,choose_int(x==5,r.f,choose_int(x==6,r.g,choose_int(x==7,r.h,choose_int(x==8,r.i,r.j))))))))) }
+///|
+fn base_model(k : Int32) -> Int32 { choose_int(k==0,0,choose_int(k==1,100,choose_int(k==2,300,choose_int(k==3,500,800)))) }
+///|
+fn level_model(n : Int32) -> Int32 { choose_int(n>=190,20,1+n/10) }
+///|
+predicate empty_prefix(b : Board, n : Int32) {
+  ∀ x : Int32, ∀ y : Int32,
+    0 <= x && x < 10 && 0 <= y && y < n → board_cell(b,x,y) == 0
+}
+///|
+predicate shifted_survivors(before : Board, after : Board, n : Int32) {
+  ∀ x : Int32, ∀ y : Int32,
+    0 <= x && x < 10 && 0 <= y && y < height(before) → board_cell(after,x,y+n) == board_cell(before,x,y)
+}
+///|
+predicate at_point(x : Int32, y : Int32, p : Cell) { x == p.x && y == p.y }
+///|
+fn value_after_points(b : Board, x : Int32, y : Int32, p : Cell, q : Cell, r : Cell, s : Cell, color : Int32) -> Int32 {
+  choose_int(at_point(x,y,p),color,choose_int(at_point(x,y,q),color,choose_int(at_point(x,y,r),color,choose_int(at_point(x,y,s),color,board_cell(b,x,y)))))
+}
+///|
+predicate inserted_points(before : Board, after : Board, p : Cell, q : Cell, r : Cell, s : Cell, color : Int32) {
+  ∀ x : Int32, ∀ y : Int32,
+    0 <= x && x < 10 && 0 <= y && y < height(before) → board_cell(after,x,y) == value_after_points(before,x,y,p,q,r,s,color)
+}

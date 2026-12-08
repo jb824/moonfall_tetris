@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101617">
+  <title>Moonfall — a MoonBit block game</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23101617'/%3E%3Cpath d='M7 7h18v9h-9v9H7z' fill='%23c9ed9c'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <a class="brand" href="./" aria-label="Moonfall home"><span class="mark" aria-hidden="true">◒</span> MOONFALL<span class="edition">01</span></a>
+      <span class="tagline">A LITTLE ORDER IN THE FALL.</span>
+    </header>
+    <div class="game-layout">
+      <section class="intro">
+        <p class="eyebrow">MOONBIT / BLOCK STUDY 001</p>
+        <h1>Find your <br>falling rhythm.</h1>
+        <p class="description">Make room. Stack thoughtfully.<br>Let the next piece surprise you.</p>
+        <div class="instructions">
+          <h2>THE CONTROLS</h2>
+          <dl>
+            <div><dt><kbd>←</kbd><kbd>→</kbd></dt><dd>Move</dd></div>
+            <div><dt><kbd>↑</kbd> <span>/</span> <kbd>X</kbd></dt><dd>Rotate clockwise</dd></div>
+            <div><dt><kbd>Z</kbd></dt><dd>Rotate back</dd></div>
+            <div><dt><kbd>↓</kbd></dt><dd>Soft drop</dd></div>
+            <div><dt><kbd class="wide">SPACE</kbd></dt><dd>Hard drop</dd></div>
+            <div><dt><kbd>P</kbd> <span>/</span> <kbd>ESC</kbd></dt><dd>Pause</dd></div>
+            <div><dt><kbd>R</kbd></dt><dd>Restart seed</dd></div>
+          </dl>
+        </div>
+        <p class="small-note">A custom ruleset. T pieces appear twice as often; every game follows its seed.</p>
+      </section>
+      <section class="play-section" aria-label="Game">
+        <div class="board-top"><span><i class="status-dot" aria-hidden="true"></i><span id="mode">LOADING</span></span><span>10 × 20</span></div>
+        <div class="board-wrap">
+          <canvas id="board" width="300" height="600" tabindex="0" aria-label="Playfield. Focus to play using the keyboard." aria-describedby="focus-hint"></canvas>
+          <div id="overlay" class="overlay"><p id="overlay-heading">Preparing your orbit…</p><p id="overlay-detail">Loading the game.</p><button id="start" hidden>Start playing <span aria-hidden="true">↗</span></button></div>
+        </div>
+        <p id="focus-hint" class="focus-hint">CLICK THE BOARD TO PLAY · P TO PAUSE</p>
+      </section>
+      <aside class="dashboard" aria-label="Game information">
+        <div class="score-card"><h2>SCORE</h2><output id="score">0</output><span>EVERY LINE MAKES SPACE</span></div>
+        <div class="stats"><div><h2>LEVEL</h2><output id="level">1</output></div><div><h2>LINES</h2><output id="lines">0</output></div></div>
+        <div class="next-card"><h2>UP NEXT <span>05</span></h2><canvas id="preview" width="180" height="290" aria-label="Next five pieces"></canvas><ol id="preview-text" class="sr-only"></ol></div>
+        <div class="game-actions"><button id="pause" disabled>Pause <span aria-hidden="true">Ⅱ</span></button><button id="restart" disabled>Restart seed <span aria-hidden="true">↺</span></button><button id="new-game" class="primary" disabled>New game <span aria-hidden="true">↗</span></button></div>
+        <form id="seed-form"><label for="seed">YOUR SEED</label><div class="seed-input"><input id="seed" inputmode="numeric" pattern="[0-9]+" value="1" aria-describedby="seed-hint" required><button type="submit" aria-label="Play this seed" disabled>↗</button></div><p id="seed-hint">Same seed, same sequence.</p></form>
+      </aside>
+    </div>
+    <footer><span>BUILT IN MOONBIT · RUNNING IN WEBASSEMBLY · <a href="https://github.com/jb824/moonfall_tetris">SOURCE ON GITHUB</a></span><span>MAKE SPACE FOR WHAT’S NEXT. <i aria-hidden="true">✳</i></span></footer>
+    <p id="announcement" class="sr-only" role="status" aria-live="polite"></p>
+    <noscript>This game needs JavaScript and a WebAssembly-capable browser.</noscript>
+  </main>
+</body>
+</html>

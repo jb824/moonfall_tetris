@@ -1,9 +1,9 @@
 $ moon fmt
-Finished. moon: ran 7 tasks, now up to date
+Finished. moon: ran 2 tasks, now up to date
 
 
 $ moon check --target wasm --deny-warn
-Finished. moon: ran 12 tasks, now up to date
+Finished. moon: ran 16 tasks, now up to date
 
 
 $ moonx scripts/prove.mbtx --deny-warn
@@ -12,9 +12,9 @@ Found prover CVC4 version 1.8 (alternative: strings)
 Found prover CVC4 version 1.8 (alternative: counterexamples)
 Found prover CVC4 version 1.8, OK.
 4 prover(s) added
-Save config to /tmp/moonbit-tetris-prove-.25230.570aa62e/why3.conf
-warning: cannot read config file /tmp/moonbit-tetris-prove-.25230.570aa62e/why3.conf:
-  /tmp/moonbit-tetris-prove-.25230.570aa62e/why3.conf: No such file or directory
+Save config to /tmp/moonbit-tetris-prove-.311356.3127f605/why3.conf
+warning: cannot read config file /tmp/moonbit-tetris-prove-.311356.3127f605/why3.conf:
+  /tmp/moonbit-tetris-prove-.311356.3127f605/why3.conf: No such file or directory
 
 WHY3DATA=/home/jb/.moon/share/why3
 WHY3LIB=/home/jb/.moon/lib/why3
@@ -47,17 +47,25 @@ Finished. moon: ran 7 tasks, now up to date
 
 
 $ moon fmt
-Finished. moon: ran 1 task, now up to date
+Finished. moon: no work to do
 
 
 $ moonx scripts/build_web.mbtx
 Staged release in dist/ from /home/jb/dev/moon/tetris/_build/wasm/release/build/web_api/web_api.wasm
-Finished. moon: ran 4 tasks, now up to date
+Finished. moon: no work to do
+
+
+$ moonx scripts/publish_web.mbtx --check
+Release asset and source hashes verified.
+
+
+$ moon test scripts/publish_web.mbtx --deny-warn
+Total tests: 3, passed: 3, failed: 0.
 
 
 $ moonx scripts/browser_check.mbtx
 {
-  "browser": "151.0.7922.34",
+  "browser": "141.0.7390.37",
   "wasmSha256": "8842b5766fb3b24e2581d296cc0610baf079f8ed04550864d593ada29b64bb9d",
   "checks": [
     "Release artifact loaded; zero imports; safe state before reset",

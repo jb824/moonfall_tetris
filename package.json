@@ -1,0 +1,9 @@
+{
+  "name": "moonfall-demo-checks",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Local browser checks only; the game has no npm runtime dependencies",
+  "devDependencies": {
+    "playwright": "1.56.1"
+  }
+}

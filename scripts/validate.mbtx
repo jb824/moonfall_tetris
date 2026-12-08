@@ -39,6 +39,8 @@ fn main {
   log.push(run("moon", ["info"]))
   log.push(run("moon", ["fmt"]))
   log.push(run("moonx", ["scripts/build_web.mbtx"]))
+  log.push(run("moonx", ["scripts/publish_web.mbtx", "--check"]))
+  log.push(run("moon", ["test", "scripts/publish_web.mbtx", "--deny-warn"]))
   log.push(run("moonx", ["scripts/browser_check.mbtx"]))
   @fs.mkdir("docs/evidence", recursive=true, allow_existing=true)
   for pkg in ["rules", "rng"] {

@@ -1,6 +1,6 @@
 {
-  "browser": "151.0.7922.34",
-  "url": "http://127.0.0.1:8000/",
+  "browser": "141.0.7390.37",
+  "url": "http://127.0.0.1:8001/moonfall_tetris/",
   "wasmSha256": "8842b5766fb3b24e2581d296cc0610baf079f8ed04550864d593ada29b64bb9d",
   "checks": [
     "Release artifact loaded; zero imports; safe state before reset",

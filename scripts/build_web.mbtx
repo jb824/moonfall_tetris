@@ -67,22 +67,16 @@ fn main {
   let revision = capture("git", ["rev-parse", "--verify", "--quiet", "HEAD"]) catch {
     _ => "uncommitted repository"
   }
-  let status = capture("git", ["status", "--short"])
+  let dirty = !capture("git", ["status", "--porcelain"]).trim().is_empty()
   let digests = capture("sha256sum", [
     "dist/index.html", "dist/app.js", "dist/styles.css", "dist/game.wasm",
   ])
   let sources : Array[String] = [
-    "moon.mod", "moon.pkg", "scripts/build_web.mbtx",
+    "moon.mod", "moon.pkg", "package.json", "package-lock.json", "scripts/build_web.mbtx",
+    "scripts/browser_check.mbtx", "scripts/prove.mbtx", "scripts/validate.mbtx",
+    "scripts/publish_web.mbtx", "fixtures/replay.json", "web/index.html", "web/app.js",
+    "web/styles.css",
   ]
-  for
-    optional in [
-      "fixtures/replay.json", "scripts/browser_check.mbtx", "scripts/prove.mbtx",
-      "scripts/validate.mbtx",
-    ] {
-    if @fs.exists(optional) {
-      sources.push(optional)
-    }
-  }
   for directory in ["rules", "rng", "engine", "web_api"] {
     for name in @fs.readdir(directory, sort=true) {
       if name.has_suffix(".mbt") ||
@@ -96,12 +90,13 @@ fn main {
   let toolchain = capture("moon", ["version", "--all"])
   let timestamp = capture("date", ["-u", "+%Y-%m-%dT%H:%M:%SZ"])
   let manifest : Json = {
+    "format": "moonfall-release-v2",
     "ruleset": "moonbit-tetris-v1",
     "built_at_utc": timestamp.trim().to_owned(),
     "revision": revision.trim().to_owned(),
-    "working_tree_status": status,
+    "source_dirty_at_build": dirty,
     "command": "moon build --target wasm --release --deny-warn --output-json web_api",
-    "artifact": path,
+    "artifact": "username/tetris/web_api (wasm release)",
     "toolchain": toolchain,
     "sha256": digests,
     "source_sha256": source_digests,

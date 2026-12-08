@@ -17,7 +17,7 @@ Final result: **94/94 proof obligations discharged** (88 rules, 6 RNG), with zer
 moonx scripts/validate.mbtx
 ```
 
-Start the port-8000 server first using the README command. The script formats, checks with warnings denied, proves the whole module, tests debug/release WASM and the core on JavaScript, regenerates interfaces, formats again, stages the release, and drives the actual served bundle in Chromium. Browser driver defaults reflect this development machine; set `PLAYWRIGHT_MODULE` and `CHROMIUM_EXECUTABLE` elsewhere. The browser check defaults to `fixtures/replay.json`.
+Start the port-8000 server first using the README command. The script formats, checks with warnings denied, proves the whole module, tests debug/release WASM and the core on JavaScript, regenerates interfaces, formats again, stages the release, checks bundle integrity, runs three publication regression tests, and drives the actual served bundle in Chromium. Browser checks use the project-local Playwright package and its installed Chromium; optional overrides are `PLAYWRIGHT_MODULE` and `CHROMIUM_EXECUTABLE`. Reports/screenshots go to `_build/browser/` or `TETRIS_OUTPUT_DIR`. The browser check defaults to `fixtures/replay.json`. All validation runs locally; the repository has no CI workflow.
 
 For proof alone:
 
@@ -70,7 +70,7 @@ Runtime tests cover every piece/orientation, inverse rotations, walls/floor/hidd
 
 The retained 33-placement replay starts from empty state with seed1, submits only ordinary rotation/movement/hard-drop inputs, and finishes running with12 lines,1500 points,level2,950ms gravity,RNG832402814,queue `[L,T,O,O,Z]`. The first clear occurs at placement5 and the tenth line at placement31. The MoonBit replay checks all final board cells, queue, RNG, pose, counters, and timers. The browser repeats the same keyboard trace against the HTTP-loaded release artifact and compares every exposed state field; private timers are checked in MoonBit tests.
 
-[browser-report.json](browser-report.json) records Chromium151.0.7922.34, actual URL and artifact SHA256, imports/exports, full replay result, and15 acceptance checks. Checks include ordinary keyboard play, soft/hard drop, both rotations, pause/resume, restart, game-over behavior, focus cleanup, simulated hidden-document notification, OS-repeat rejection, equivalent accepted frame schedules,250ms clamp, high-bit/zero seeds, invalid arguments, observational getters, and desktop/375px layout. No asset failures, console errors, or WASM traps were observed. The module has zero imports. Desktop and mobile screenshots were inspected. A second browser engine was unavailable and was not tested.
+[browser-report.json](browser-report.json) records Chromium141.0.7390.37 from the pinned Playwright1.56.1 package, actual URL and artifact SHA256, imports/exports, full replay result, and15 acceptance checks. The initial implementation was also checked with Chromium151.0.7922.34. Checks include ordinary keyboard play, soft/hard drop, both rotations, pause/resume, restart, game-over behavior, focus cleanup, simulated hidden-document notification, OS-repeat rejection, equivalent accepted frame schedules,250ms clamp, high-bit/zero seeds, invalid arguments, observational getters, and desktop/375px layout. No asset failures, console errors, or WASM traps were observed. The module has zero imports. Desktop and mobile screenshots were inspected. A second browser engine was unavailable and was not tested.
 
 ## Trusted dependencies and publication status
 

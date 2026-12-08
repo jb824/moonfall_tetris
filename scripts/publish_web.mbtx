@@ -1,0 +1,379 @@
+----
+import {
+  "moonbitlang/core/async",
+  "moonbitlang/core/async/process",
+  "moonbitlang/core/async/fs",
+  "moonbitlang/core/env",
+  "moonbitlang/core/json",
+}
+----
+
+///|
+async fn capture(
+  program : String,
+  args : Array[String],
+  cwd~ : String = ".",
+) -> String {
+  let result = @process.Cmd(program, args, cwd~, accepted_exit_code=code => {
+    code == 0
+  }).run(stdout=Collect)
+  result.stdout_text().trim().to_owned()
+}
+
+///|
+async fn source_files(root : String) -> Array[String] {
+  let files = [
+    "moon.mod", "moon.pkg", "package.json", "package-lock.json", "scripts/build_web.mbtx",
+    "scripts/browser_check.mbtx", "scripts/prove.mbtx", "scripts/validate.mbtx",
+    "scripts/publish_web.mbtx", "fixtures/replay.json", "web/index.html", "web/app.js",
+    "web/styles.css",
+  ]
+  for directory in ["rules", "rng", "engine", "web_api"] {
+    for name in @fs.readdir(root + "/" + directory, sort=true) {
+      if name.has_suffix(".mbt") ||
+        name.has_suffix(".mbtp") ||
+        name == "moon.pkg" {
+        files.push(directory + "/" + name)
+      }
+    }
+  }
+  files
+}
+
+///|
+fn manifest_string(manifest : Json, key : String) -> String raise {
+  guard manifest is Object(fields) && fields.get(key) is Some(String(value)) else {
+    fail(
+      "Invalid release manifest field: " +
+      key +
+      ". Regenerate dist/ with moonx scripts/build_web.mbtx.",
+    )
+  }
+  value
+}
+
+///|
+async fn verify_hashes(
+  root : String,
+  recorded : String,
+  files : Array[String],
+) -> Unit {
+  let entries : Map[String, String] = Map([])
+  for line in recorded.split("\n") {
+    if line.is_empty() {
+      continue
+    }
+    guard line.length() > 66 && line[64:66] == "  " else {
+      fail("Invalid digest record")
+    }
+    let path = line[66:].to_owned()
+    guard files.contains(path) && !entries.contains(path) else {
+      fail("Unexpected or duplicate release input: " + path)
+    }
+    // Only known paths reach the filesystem or sha256sum; manifest paths are
+    // never executed, nor accepted as flags or traversal paths.
+    entries[path] = line[:64].to_owned()
+  }
+  guard entries.length() == files.length() else {
+    fail(
+      "Release inputs changed. Regenerate dist/ with moonx scripts/build_web.mbtx.",
+    )
+  }
+  for file in files {
+    guard @fs.kind(root + "/" + file, follow_symlink=false) == Regular else {
+      fail("Release input must be a regular file: " + file)
+    }
+  }
+  let actual = capture("sha256sum", files, cwd=root)
+  for line in actual.split("\n") {
+    let file = line[66:].to_owned()
+    guard entries.get(file) == Some(line[:64].to_owned()) else {
+      fail(
+        "Release digest mismatch: " +
+        file +
+        ". Regenerate dist/ and rerun local validation.",
+      )
+    }
+  }
+}
+
+///|
+async fn verify_release(root : String) -> Unit {
+  guard @fs.kind(root + "/dist/release.json", follow_symlink=false) == Regular else {
+    fail("Missing regular dist/release.json")
+  }
+  let manifest = @json.parse(
+    @fs.read_text(root + "/dist/release.json"),
+    reject_duplicate_keys=true,
+  )
+  guard manifest_string(manifest, "format") == "moonfall-release-v2" else {
+    fail("Unsupported release format")
+  }
+  guard manifest_string(manifest, "ruleset") == "moonbit-tetris-v1" else {
+    fail("Unsupported ruleset")
+  }
+  verify_hashes(root, manifest_string(manifest, "sha256"), [
+    "dist/index.html", "dist/app.js", "dist/styles.css", "dist/game.wasm",
+  ])
+  verify_hashes(
+    root,
+    manifest_string(manifest, "source_sha256"),
+    source_files(root),
+  )
+  for name in ["index.html", "app.js", "styles.css"] {
+    guard @fs.read_binary(root + "/web/" + name) ==
+      @fs.read_binary(root + "/dist/" + name) else {
+      fail("Stale staged web asset: " + name)
+    }
+  }
+  let wasm = @fs.read_binary(root + "/dist/game.wasm")
+  guard wasm.length() >= 8 && wasm[:8] == b"\x00asm\x01\x00\x00\x00" else {
+    fail("Invalid WASM header")
+  }
+}
+
+///|
+async fn copy_site(root : String, target : String) -> Unit {
+  @fs.mkdir(target, recursive=true, allow_existing=true)
+  for
+    name in ["index.html", "app.js", "styles.css", "game.wasm", "release.json"] {
+    @fs.write_binary(
+      target + "/" + name,
+      @fs.read_binary(root + "/dist/" + name),
+    )
+  }
+  @fs.write_text(target + "/.nojekyll", "")
+}
+
+///|
+fn main {
+  let args = @env.args()
+  let mut mode = "--prepare"
+  let mut revision : String? = None
+  let mut index = 1
+  while index < args.length() {
+    match args[index] {
+      "--check" | "--prepare" | "--publish" as selected => {
+        guard mode == "--prepare" || mode == selected else {
+          fail("Choose one publishing mode")
+        }
+        mode = selected
+      }
+      "--revision" => {
+        index += 1
+        guard index < args.length() && !args[index].has_prefix("-") else {
+          fail("--revision requires a Git revision")
+        }
+        revision = Some(args[index])
+      }
+      "--help" => {
+        println(
+          "Usage: moonx scripts/publish_web.mbtx [--check|--prepare|--publish] [--revision COMMIT]",
+        )
+        println(
+          "Default --prepare creates a prefixed local preview; only --publish pushes gh-pages.",
+        )
+        return
+      }
+      _ => fail("Unknown argument: " + args[index])
+    }
+    index += 1
+  }
+  let checkout = @fs.realpath(".")
+  let selected = revision.unwrap_or("HEAD")
+  let commit = capture("git", ["rev-parse", "--verify", selected + "^{commit}"])
+  let temporary = @fs.tmpdir(prefix="moonfall-publish-")
+  let root = if revision is Some(_) {
+    let archive = temporary + "/source.tar"
+    let root = temporary + "/source"
+    @fs.mkdir(root)
+    ignore(
+      capture("git", ["archive", "--format=tar", "--output=" + archive, commit]),
+    )
+    ignore(capture("tar", ["-xf", archive, "-C", root]))
+    root
+  } else {
+    checkout
+  }
+  verify_release(root)
+  println("Release asset and source hashes verified.")
+  if mode == "--check" {
+    return
+  }
+  let preview = temporary + "/preview"
+  let site = preview + "/moonfall_tetris"
+  copy_site(root, site)
+  println("Preview root: " + preview)
+  println(
+    "Serve this directory, then open http://localhost:8000/moonfall_tetris/",
+  )
+  if mode != "--publish" {
+    return
+  }
+  guard capture("git", ["status", "--porcelain"]).is_empty() else {
+    fail("Commit/review your changes before publishing. No branch was pushed.")
+  }
+  let remote = capture("git", ["remote", "get-url", "origin"])
+  guard remote == "https://github.com/jb824/moonfall_tetris.git" ||
+    remote == "git@github.com:jb824/moonfall_tetris.git" else {
+    fail("Unexpected origin; publishing is restricted to jb824/moonfall_tetris")
+  }
+  ignore(capture("git", ["fetch", "origin", "main"]))
+  // Rollback is allowed only to a source commit already reviewed on main.
+  ignore(
+    capture("git", [
+      "merge-base", "--is-ancestor", commit, "refs/remotes/origin/main",
+    ]),
+  )
+  let publish = temporary + "/branch"
+  ignore(capture("git", ["init", "--initial-branch=gh-pages", publish]))
+  ignore(capture("git", ["remote", "add", "origin", remote], cwd=publish))
+  let existing = capture(
+    "git",
+    ["ls-remote", "--heads", "origin", "refs/heads/gh-pages"],
+    cwd=publish,
+  )
+  if !existing.is_empty() {
+    ignore(
+      capture("git", ["fetch", "origin", "refs/heads/gh-pages"], cwd=publish),
+    )
+    ignore(
+      capture("git", ["checkout", "-B", "gh-pages", "FETCH_HEAD"], cwd=publish),
+    )
+  }
+  ignore(
+    capture(
+      "git",
+      ["config", "user.name", capture("git", ["log", "-1", "--format=%an"])],
+      cwd=publish,
+    ),
+  )
+  ignore(
+    capture(
+      "git",
+      ["config", "user.email", capture("git", ["log", "-1", "--format=%ae"])],
+      cwd=publish,
+    ),
+  )
+  // Reset only this disposable repository's index. The new tree contains
+  // exactly the static allowlist; the source checkout/index is untouched.
+  ignore(capture("git", ["read-tree", "--empty"], cwd=publish))
+  copy_site(root, publish)
+  ignore(
+    capture(
+      "git",
+      [
+        "add", "--", "index.html", "app.js", "styles.css", "game.wasm", "release.json",
+        ".nojekyll",
+      ],
+      cwd=publish,
+    ),
+  )
+  if !existing.is_empty() {
+    let diff = @process.Cmd(
+      "git",
+      ["diff", "--cached", "--quiet"],
+      cwd=publish,
+      accepted_exit_code=code => code == 0 || code == 1,
+    ).run()
+    if diff.exit_code == 0 {
+      println("The reviewed bundle is already published.")
+      return
+    }
+  }
+  let message = temporary + "/commit.txt"
+  @fs.write_text(
+    message,
+    "Publish Moonfall demo\n\nSource commit: " + commit + "\n",
+  )
+  ignore(capture("git", ["commit", "--file", message], cwd=publish))
+  ignore(
+    capture("git", ["push", "origin", "HEAD:refs/heads/gh-pages"], cwd=publish),
+  )
+  println("Published reviewed bundle from " + commit)
+  println("https://jb824.github.io/moonfall_tetris/")
+}
+
+///|
+async fn fixture() -> String {
+  let source = test_checkout()
+  let root = @fs.tmpdir(prefix="moonfall-release-test-")
+  let files = source_files(source)
+  for file in files {
+    let parts = file.split("/").to_array()
+    if parts.length() > 1 {
+      @fs.mkdir(
+        root + "/" + parts[:parts.length() - 1].join("/"),
+        recursive=true,
+        allow_existing=true,
+      )
+    }
+    @fs.write_binary(root + "/" + file, @fs.read_binary(source + "/" + file))
+  }
+  @fs.mkdir(root + "/dist")
+  for
+    name in ["index.html", "app.js", "styles.css", "game.wasm", "release.json"] {
+    @fs.write_binary(
+      root + "/dist/" + name,
+      @fs.read_binary(source + "/dist/" + name),
+    )
+  }
+  root
+}
+
+///|
+async fn test_checkout() -> String {
+  let current = @fs.realpath(".")
+  if @fs.exists(current + "/moon.mod") {
+    return current
+  }
+  let parent = @fs.realpath("..")
+  guard @fs.exists(parent + "/moon.mod") else {
+    fail("Run the release tests from this repository")
+  }
+  parent
+}
+
+///|
+async fn rejected(root : String) -> Bool {
+  try verify_release(root) catch {
+    _ => true
+  } noraise {
+    _ => false
+  }
+}
+
+///|
+async test "reviewed bundle passes and corrupted WASM is rejected" {
+  let root = fixture()
+  verify_release(root)
+  @fs.write_binary(root + "/dist/game.wasm", b"\x00asmBAD")
+  assert_true(rejected(root))
+}
+
+///|
+async test "changed source and added source are rejected" {
+  let root = fixture()
+  @fs.write_text(root + "/engine/tick.mbt", "// changed\n")
+  assert_true(rejected(root))
+  let root = fixture()
+  @fs.write_text(root + "/engine/addition.mbt", "// new source\n")
+  assert_true(rejected(root))
+}
+
+///|
+async test "stale host assets are rejected and publication has only static files" {
+  let root = fixture()
+  @fs.write_text(root + "/dist/app.js", "// stale\n")
+  assert_true(rejected(root))
+  let staged = @fs.tmpdir(prefix="moonfall-stage-test-")
+  copy_site(test_checkout(), staged)
+  let actual = @fs.readdir(staged, include_hidden=true)
+  let expected = [
+    ".nojekyll", "app.js", "game.wasm", "index.html", "release.json", "styles.css",
+  ]
+  assert_eq(actual.length(), expected.length())
+  for name in expected {
+    assert_true(actual.contains(name))
+  }
+}
